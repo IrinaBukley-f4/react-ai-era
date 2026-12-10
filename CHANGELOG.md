@@ -1,1 +1,25 @@
 # Decision log — Weather Dashboard (Task 1)
+
+## 2026-12-08 — Выбор инструмента состояния и настройка окружения
+
+- **Did:** Проект развёрнут локально; pnpm установлен через npm (обход проблемы с правами в Program Files на Windows), зависимости установлены через `pnpm install`. Проверены скрипты тулинга: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm dev` — работают.
+- **Options considered:** `useState` vs `useReducer` для коллекции сохранённых локаций и per-item fetch-статусов; критерии — согласованность add/remove/refetch, выражение жизненного цикла `idle → loading → success/error`, тестируемость логики обновления в изоляции. Чтение: `docs/hooks.md` → Basic Hooks (`useState`) и Advanced Hooks (`useReducer`).
+- **Decision & justification:** Выбран `useReducer` — за упорядоченное хранение состояний; важно, чтобы переходы статусов были предсказуемы и логику можно было протестировать отдельно.
+- **Concepts explained:** Зачем `"preinstall": "npx only-allow pnpm"` (единый lock-файл, воспроизводимость сборки); почему на Windows Corepack упирается в EPERM и как обойти это установкой pnpm через npm.
+- **TODO:** Спланировать компоненты и реализовать Feature 2.
+
+## 2026-12-08 — План компонентов и архитектура состояния
+
+- **Did:** Спроектирована структура компонентов и модель состояния; зафиксированы решения по fetch, Error Boundary и обработке гонок.
+- **Options considered:** Где живёт коллекция (`App` vs `SavedLocations`); где происходит per-item fetch (в каждом элементе списка vs в контейнере); как обрабатывать удаление во время загрузки и повторный `START_FETCH`; где ставить Error Boundary (всё приложение / одна колонка / две колонки).
+- **Decision & justification:**
+  - Коллекция `SavedLocation[]` и `units` живут в `App`, передаются пропсами; `dispatch` прокидывается вниз.
+  - `useReducer` управляет коллекцией и per-item статусами. Действия: `ADD`, `REMOVE`, `START_FETCH`, `FETCH_SUCCESS`, `FETCH_ERROR`. Редьюсер — чистая функция, обновляет элемент по id только если он есть в массиве.
+  - Первичный fetch — в `SearchBlock` (обёртка-форма для input, units и кнопки), через `useEffect`.
+  - Per-item refetch — в каждом `SavedLocationsList`-элементе, через `useEffect` с `AbortController` в cleanup. При удалении элемента cleanup вызывает `abort()`; ответ игнорируется (`signal.aborted` в `then`, `AbortError` в `catch`).
+  - Во время `loading` кнопка «Обновить» заменяется прелоадером; «Удалить» остаётся доступной.
+  - `START_FETCH` для локации в `loading` — игнорируется редьюсером (защита от дабл-клика на уровне логики, не только UI).
+  - Два Error Boundary: отдельно на левую и правую колонки. Тестовая кнопка-триггер — в футере. Fallback: «Упс, что-то пошло не так» + кнопка «попробовать снова» (сброс внутреннего состояния boundary, без перезагрузки страницы).
+  - `SavedLocationsList` — автоскролл через CSS `overflow-y: auto`.
+- **Concepts explained:** `AbortController` и cleanup в `useEffect`; почему редьюсер должен оставаться чистым (не отправлять запросы); защита от гонок на уровне редьюсера vs UI.
+- **TODO:** Реализовать Feature 2 (лейаут, `SearchBar`, `SearchBlock`, селектор единиц).

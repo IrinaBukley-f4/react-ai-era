@@ -22,3 +22,8 @@ export interface WeatherData {
   wind: number;
   code: number;
 }
+
+export interface SearchPayload {
+  city: string;
+  units: Units;
+}

@@ -24,7 +24,7 @@
 - **Concepts explained:** `AbortController` и cleanup в `useEffect`; почему редьюсер должен оставаться чистым (не отправлять запросы); защита от гонок на уровне редьюсера vs UI.
 - **TODO:** Реализовать Feature 2 (лейаут, `SearchBar`, `SearchBlock`, селектор единиц).
 
-## 2026-12-08 — Честная сверка после первого прохода вёрстки
+## 2026-12-10 — Честная сверка после первого прохода вёрстки
 
 - **Did:** Проведён ревью текущего кода. Вёрстка, `Header`, `Footer`, `Main`, карточки (`CurrentWeatherCard`, `DailyForecastCard`), `SavedLocationsItem`, `SavedLocationsList`, `SearchInput`, `SearchSelect`, `Button`, `weather-code` — написаны студентом. `ErrorBoundary` и `FallbackUI` сгенерированы AI; принято решение отложить их до Feature 7 и написать осознанно.
 - **Options considered:** Как передавать данные между компонентами (пропсы vs `useReducer` vs контекст); где хранить состояние города и результат текущего поиска.
@@ -39,3 +39,11 @@
   - Заменить мок-данные в `Main.tsx` и `SavedLocationsList` на реальные пропсы (Feature 3–4).
   - Подключить `ErrorBoundary` (Feature 7).
   - Убрать дубликаты id в `MOCK_LOCATIONS` (перед Feature 4).
+
+## 2026-12-11 — Feature 2 завершена, выбор архитектуры fetch
+
+- **Did:** Реализована Feature 2: `SearchBar` — форма с controlled input и select, `units` и результат поиска живут в `App`, передача через пропсы. Добавлена защита от пустого поиска (`trimmedCity`), очистка поля после сабмита для UX-индикации. Кнопка получила осознанный `type="submit"`.
+- **Options considered:** Где разместить fetch первичного поиска — в `SearchBar`, в `App` или в кастомном хуке. Критерии: видимость состояния запроса, минимум пропсов, чистота архитектуры.
+- **Decision & justification:** Выбран Вариант B: fetch в `App` через `useEffect`, который следит за `searchResult`. `App` хранит `searchResult` (параметры), `weather` (данные) и `status` (загрузка/ошибка). Обоснование: видно состояние запроса, меньше пропсов поднимать и опускать по компонентам.
+- **Concepts explained:** Разница между `SearchPayload` (что ищем) и `WeatherData` (что нашли); почему два состояния нужны, а не одно.
+- **TODO:** Реализовать Feature 3 (fetch, loading, error).

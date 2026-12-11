@@ -1,15 +1,23 @@
+import type { SearchPayload, Units } from '../../utils/types';
 import CurrentWeatherCard from '../CurrentWeatherCard/CurrentWeatherCard';
 import DailyForecastCard from '../DailyForecastCard/DailyForecastCard';
 import SavedLocationsList from '../SavedLocationsList/SavedLocationsList';
 import SearchBar from '../SearchBar/SearchBar';
 import { LeftColumn, MainContainer, MainWrapper, RightColumn } from './Main.styles';
 
-const Main = () => {
+interface MainProps {
+  onSearch: (payload: SearchPayload) => void;
+  units: Units;
+  onUnitsChange: (units: Units) => void;
+  searchResult: SearchPayload | null;
+}
+
+const Main = ({ onSearch, units, onUnitsChange, searchResult }: MainProps) => {
   return (
     <MainWrapper>
       <MainContainer>
         <LeftColumn>
-          <SearchBar />
+          <SearchBar onSearch={onSearch} units={units} onUnitsChange={onUnitsChange} />
           <CurrentWeatherCard
             weather={{
               cityName: 'Минск',
@@ -29,6 +37,7 @@ const Main = () => {
           <SavedLocationsList />
         </RightColumn>
       </MainContainer>
+      <pre>{JSON.stringify(searchResult)}</pre>
     </MainWrapper>
   );
 };

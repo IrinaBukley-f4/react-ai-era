@@ -23,3 +23,19 @@
   - `SavedLocationsList` — автоскролл через CSS `overflow-y: auto`.
 - **Concepts explained:** `AbortController` и cleanup в `useEffect`; почему редьюсер должен оставаться чистым (не отправлять запросы); защита от гонок на уровне редьюсера vs UI.
 - **TODO:** Реализовать Feature 2 (лейаут, `SearchBar`, `SearchBlock`, селектор единиц).
+
+## 2026-12-08 — Честная сверка после первого прохода вёрстки
+
+- **Did:** Проведён ревью текущего кода. Вёрстка, `Header`, `Footer`, `Main`, карточки (`CurrentWeatherCard`, `DailyForecastCard`), `SavedLocationsItem`, `SavedLocationsList`, `SearchInput`, `SearchSelect`, `Button`, `weather-code` — написаны студентом. `ErrorBoundary` и `FallbackUI` сгенерированы AI; принято решение отложить их до Feature 7 и написать осознанно.
+- **Options considered:** Как передавать данные между компонентами (пропсы vs `useReducer` vs контекст); где хранить состояние города и результат текущего поиска.
+- **Decision & justification:**
+  - `useState` для города — в `SearchBar`; `units` и результат текущего поиска — в `App`.
+  - Передача данных — через пропсы и колбэки (`onSearch`, `onUnitsChange`).
+  - `useReducer` используется только для коллекции сохранённых локаций (как решено ранее), не для текущего поиска.
+  - `ErrorBoundary` и `FallbackUI` временно удалён, будет написан осознанно в Feature 7.
+- **Concepts explained:** Разница между `useReducer` (управление состоянием) и пропсами (передача данных); почему нельзя запихнуть все сущности в один редьюсер.
+- **TODO:**
+  - Реализовать Feature 2: форма в `SearchBar`, controlled input и select, `handleSearch` в `App`.
+  - Заменить мок-данные в `Main.tsx` и `SavedLocationsList` на реальные пропсы (Feature 3–4).
+  - Подключить `ErrorBoundary` (Feature 7).
+  - Убрать дубликаты id в `MOCK_LOCATIONS` (перед Feature 4).

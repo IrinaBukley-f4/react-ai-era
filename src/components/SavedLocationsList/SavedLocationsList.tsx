@@ -40,7 +40,7 @@ const MOCK_LOCATIONS: SavedLocation[] = [
     status: 'success',
   },
   {
-    id: '3',
+    id: '5',
     name: 'Нью-Йорк',
     latitude: 40.71,
     longitude: -74.0,
@@ -49,7 +49,7 @@ const MOCK_LOCATIONS: SavedLocation[] = [
     status: 'success',
   },
   {
-    id: '4',
+    id: '6',
     name: 'Токио',
     latitude: 35.68,
     longitude: 139.69,

@@ -3,17 +3,11 @@ import Header from './components/Header/Header';
 import { AppLayout } from './styles/App.styles';
 import Main from './components/Main/Main';
 import Footer from './components/Footer/Footer';
-import { useState } from 'react';
-import type { SearchPayload, Units } from './utils/types';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
 
 export function App() {
-  const [units, setUnits] = useState<Units>('metric');
-  const [searchResult, setSearchResult] = useState<SearchPayload | null>(null);
-
-  const handleSearch = (payload: SearchPayload) => {
-    setSearchResult(payload);
-    console.log('Ищем погоду:', payload);
-  };
+  const { units, weather, forecast, isLoading, error, startSearch, handleUnitsChange } =
+    useWeatherSearch();
 
   return (
     <AppLayout>
@@ -21,9 +15,12 @@ export function App() {
       <Header />
       <Main
         units={units}
-        onUnitsChange={(newUnits: Units) => setUnits(newUnits)}
-        onSearch={handleSearch}
-        searchResult={searchResult}
+        onUnitsChange={handleUnitsChange}
+        onSearch={startSearch}
+        weather={weather}
+        forecast={forecast}
+        isLoading={isLoading}
+        error={error}
       />
       <Footer />
     </AppLayout>

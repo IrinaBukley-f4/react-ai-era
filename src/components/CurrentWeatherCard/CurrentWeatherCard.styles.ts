@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const CardWrapper = styled.article`
   background: #ffffff;
@@ -126,4 +126,44 @@ export const MetricValue = styled.span`
   font-weight: 700;
   color: var(--color-text, #0f172a);
   font-variant-numeric: tabular-nums;
+`;
+
+const pulse = keyframes`
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+`;
+
+export const SkeletonTitle = styled.div`
+  height: 24px;
+  width: 55%;
+  border-radius: 6px;
+  background-color: '#e5e7eb'};
+  margin-bottom: 16px;
+  animation: ${pulse} 1.5s ease-in-out infinite;
+`;
+
+export const SkeletonTemp = styled.div`
+  height: 48px;
+  width: 35%;
+  border-radius: 8px;
+  background-color: '#e5e7eb'};
+  margin-bottom: 16px;
+  animation: ${pulse} 1.5s ease-in-out infinite;
+`;
+
+export const SkeletonBlock = styled.div`
+  height: 60px;
+  width: 100%;
+  border-radius: 8px;
+  background-color: '#e5e7eb'};
+  animation: ${pulse} 1.5s ease-in-out infinite;
+`;
+
+export const ErrorBox = styled.div`
+  padding: 16px;
+  border-radius: 8px;
+  background-color: '#fef2f2'};
+  color: '#dc2626'};
+  font-size: 15px;
+  font-weight: 500;
 `;

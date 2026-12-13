@@ -47,3 +47,15 @@
 - **Decision & justification:** Выбран Вариант B: fetch в `App` через `useEffect`, который следит за `searchResult`. `App` хранит `searchResult` (параметры), `weather` (данные) и `status` (загрузка/ошибка). Обоснование: видно состояние запроса, меньше пропсов поднимать и опускать по компонентам.
 - **Concepts explained:** Разница между `SearchPayload` (что ищем) и `WeatherData` (что нашли); почему два состояния нужны, а не одно.
 - **TODO:** Реализовать Feature 3 (fetch, loading, error).
+
+## 2026-12-12 — Feature 3 завершена (первичный поиск)
+
+- **Did:** Реализован первичный fetch через `useEffect` в `App`: геокодинг города → запрос текущей погоды и прогноза на 3 дня. Добавлены состояния `isLoading`, `error`, `weather`, `forecast`. URL-адреса Open-Meteo вынесены в константы, параметры собираются через `URLSearchParams`. Обработка ошибок: `createHttpError` для HTTP-статусов, `getErrorMessage` для человекочитаемых сообщений. Cleanup через `AbortController`. В `CurrentWeatherCard` — три состояния: скелетон (isLoading), ошибка (error), карточка (weather). `DailyForecastCard` обновлён под реальные данные.
+- **Options considered:** Где разместить fetch (в `SearchBar` / в `App` / в кастомном хуке); как обрабатывать смену единиц — перезапрос к API или пересчёт на клиенте; как обрабатывать разные типы ошибок.
+- вынесла логику поиска в кастомный хук, чтобы отделить состояние от представления и переиспользовать/тестировать изолированно
+- **Decision & justification:**
+  - Fetch в `App` через `useEffect` с зависимостями `[searchResult?.city, searchResult?.units]`. Обоснование: видно состояние запроса, меньше пропсов.
+  - Смена единиц — перезапрос к API, а не пересчёт на клиенте. Обоснование: единый источник истины, отсутствие погрешностей округления, упрощение состояния, масштабируемость на Feature 4.
+  - При старте запроса `weather` и `error` сбрасываются, `isLoading = true`; в `finally` — `isLoading = false` (если запрос не отменён).
+- **Concepts explained:** `AbortController` и cleanup в `useEffect`; StrictMode и двойной вызов эффектов; `response.ok` и обработка HTTP-ошибок; порядок проверок в компоненте (isLoading → error → weather).
+- **TODO:** Feature 4 — сохранённые локации, `useReducer`, per-item fetch.

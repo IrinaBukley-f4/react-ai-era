@@ -27,3 +27,10 @@ export interface SearchPayload {
   city: string;
   units: Units;
 }
+
+export interface DailyForecastItem {
+  date: string;
+  code: number;
+  maxTemp: number;
+  minTemp: number;
+}

@@ -1,13 +1,20 @@
 export type Units = 'metric' | 'imperial';
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
+export interface SavedWeatherSnapshot {
+  tempC: number;
+  code: number;
+  fetchedAt: number;
+}
+
 export interface SavedLocation {
   id: string;
   name: string;
+  country?: string;
   latitude: number;
   longitude: number;
   units: Units;
-  weather?: { tempC: number; code: number; fetchedAt: number };
+  weather?: SavedWeatherSnapshot;
   status: Status;
   error?: string;
 }
@@ -15,6 +22,8 @@ export interface SavedLocation {
 export interface WeatherData {
   cityName: string;
   country?: string;
+  latitude: number;
+  longitude: number;
   temp: number;
   apparentTemp: number;
   humidity: number;
@@ -33,4 +42,14 @@ export interface DailyForecastItem {
   code: number;
   maxTemp: number;
   minTemp: number;
+}
+
+export type LocationStatus = 'idle' | 'loading' | 'success' | 'error';
+
+export interface StoredLocationMeta {
+  id: string;
+  cityName: string;
+  country: string;
+  latitude: number;
+  longitude: number;
 }

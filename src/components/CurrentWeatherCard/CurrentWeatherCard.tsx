@@ -2,11 +2,6 @@ import React from 'react';
 import { getWeatherInfo } from '../../utils/weather-code';
 import {
   CardWrapper,
-  CardHeader,
-  LocationInfo,
-  CityTitle,
-  CountryText,
-  SaveButton,
   MainWeatherRow,
   TemperatureValue,
   ConditionBadge,
@@ -15,6 +10,7 @@ import {
 import type { Units, WeatherData } from '../../utils/types';
 import WeatherMetricGrid from './WeatherMetricGrid';
 import CurrentWeatherSkeleton from './CurrentWeatherSkeleton';
+import CurrentWeatherHeader from './CurrentWeatherHeader';
 
 interface CurrentWeatherCardProps {
   weather: WeatherData | null;
@@ -49,18 +45,12 @@ const CurrentWeatherCard: React.FC<CurrentWeatherCardProps> = ({
 
   return (
     <CardWrapper>
-      <CardHeader>
-        <LocationInfo>
-          <CityTitle>
-            {cityName}
-            {country ? `, ${country}` : ''}
-          </CityTitle>
-          {country && <CountryText>{country}</CountryText>}
-        </LocationInfo>
-        <SaveButton type="button" $isSaved={isSaved} onClick={onToggleSave}>
-          {isSaved ? '★ Сохранено' : '☆ Сохранить'}
-        </SaveButton>
-      </CardHeader>
+      <CurrentWeatherHeader
+        cityName={cityName}
+        country={country}
+        isSaved={isSaved}
+        onToggleSave={onToggleSave}
+      />
       <MainWeatherRow>
         <TemperatureValue>
           {Math.round(temp)}

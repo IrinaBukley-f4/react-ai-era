@@ -59,3 +59,25 @@
   - При старте запроса `weather` и `error` сбрасываются, `isLoading = true`; в `finally` — `isLoading = false` (если запрос не отменён).
 - **Concepts explained:** `AbortController` и cleanup в `useEffect`; StrictMode и двойной вызов эффектов; `response.ok` и обработка HTTP-ошибок; порядок проверок в компоненте (isLoading → error → weather).
 - **TODO:** Feature 4 — сохранённые локации, `useReducer`, per-item fetch.
+
+## 2026-12-13 — Дизайн Feature 4 (сохранённые локации)
+
+- **Did:** Спроектирована модель состояния и действий для сохранённых локаций до написания кода.
+- **Options considered:** Массив vs объект; набор экшенов; способ генерации id; защита от дубликатов; пропсы vs dispatch; роль `idle`; связка `useLocalStorage` + `useReducer`; отображение статусов.
+- **Decision & justification:**
+  - Форма состояния: массив `SavedLocation[]` — сохраняет порядок добавления.
+  - Экшены: `ADD`, `REMOVE`, `START_FETCH`, `FETCH_SUCCESS`, `FETCH_ERROR`. `TOGGLE` — для кнопки «Сохранить/Сохранено» в `CurrentWeatherCard`. `INVALIDATE_ALL` — **отклонён**, так как `units` per-location и не должны меняться глобально (соответствие Feature 4).
+  - `id` генерируется в обработчике (вне редьюсера). Защита от дубликатов — по **координатам** (надёжнее, чем имя+страна).
+  - `SavedLocationsList` получает **колбэки** (`onRemove`, `onRefetch` и т.д.), а не `dispatch` — для изоляции и тестируемости.
+  - `status: 'idle'` — используется как явный триггер для `useEffect` при начальной загрузке из `localStorage` и при смене единиц; визуально неотличим от `loading` (скелетон), так как переход мгновенный.
+  - `useLocalStorage` + `useReducer`: ленивая инициализация из `localStorage` + `useEffect` для сохранения изменений. Повреждённый `localStorage` — обёрнуть чтение/парсинг в `try/catch`, очистить ключ, вернуть `[]`.
+- **Concepts explained:** Почему `units` per-location и глобальное переключение не должно их менять; почему `id` генерируется вне редьюсера; почему `try/catch` в ленивой инициализации — безопасный способ обработки повреждённых данных.
+- **TODO:** Написать `useReducer`, `useLocalStorage`, обновить `SavedLocationsList` (без per-item fetch — следующий шаг).
+
+## 2026-12-13 — Дизайн Feature 4 (уточнения)
+
+- **Did:** Уточнены детали `TOGGLE` и роли `idle`.
+- **Decision & justification:**
+  - `TOGGLE` получает **готовый** `SavedLocation` (App формирует полный объект с id, name, coords, units, weather). Редьюсер только проверяет наличие по координатам и добавляет/удаляет. Обоснование: редьюсер остаётся чистым и не занимается бизнес-логикой (формированием объекта).
+  - Смена единиц у сохранённой локации **не планируется**. `idle` используется только как триггер для начальной загрузки из `localStorage` (когда данные могли устареть) и при необходимости перезапроса.
+- **TODO:** Написать `useReducer`, `useLocalStorage`, обновить `SavedLocationsList`.

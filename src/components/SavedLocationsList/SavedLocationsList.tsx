@@ -1,70 +1,41 @@
 import React from 'react';
-import SavedLocationsItem, { type SavedLocation } from '../SavedLocationsItem/SavedLocationsItem';
-import { ListWrapper } from './SavedLocationsList.styles';
+import SavedLocationsItem from '../SavedLocationsItem/SavedLocationsItem';
+import { EmptyState, ListWrapper } from './SavedLocationsList.styles';
+import type { SavedLocation, SavedWeatherSnapshot } from '../../utils/types';
 
-const MOCK_LOCATIONS: SavedLocation[] = [
-  {
-    id: '1',
-    name: 'Минск',
-    latitude: 53.9,
-    longitude: 27.56,
-    units: 'metric',
-    weather: { tempC: 18, code: 1, fetchedAt: Date.now() },
-    status: 'success',
-  },
-  {
-    id: '2',
-    name: 'Лондон',
-    latitude: 51.5,
-    longitude: -0.12,
-    units: 'metric',
-    weather: { tempC: 14, code: 61, fetchedAt: Date.now() },
-    status: 'success',
-  },
-  {
-    id: '3',
-    name: 'Нью-Йорк',
-    latitude: 40.71,
-    longitude: -74.0,
-    units: 'imperial',
-    weather: { tempC: 22, code: 0, fetchedAt: Date.now() },
-    status: 'success',
-  },
-  {
-    id: '4',
-    name: 'Токио',
-    latitude: 35.68,
-    longitude: 139.69,
-    units: 'metric',
-    weather: { tempC: 25, code: 2, fetchedAt: Date.now() },
-    status: 'success',
-  },
-  {
-    id: '5',
-    name: 'Нью-Йорк',
-    latitude: 40.71,
-    longitude: -74.0,
-    units: 'imperial',
-    weather: { tempC: 22, code: 0, fetchedAt: Date.now() },
-    status: 'success',
-  },
-  {
-    id: '6',
-    name: 'Токио',
-    latitude: 35.68,
-    longitude: 139.69,
-    units: 'metric',
-    weather: { tempC: 25, code: 2, fetchedAt: Date.now() },
-    status: 'success',
-  },
-];
+interface SavedLocationsListProps {
+  locations: SavedLocation[];
+  onRemove: (id: string) => void;
+  onRefetch: (id: string) => void;
+  onStartFetch: (id: string) => void;
+  onFetchSuccess: (id: string, weather: SavedWeatherSnapshot) => void;
+  onFetchError: (id: string, error: string) => void;
+}
 
-const SavedLocationsList: React.FC = () => {
+const SavedLocationsList: React.FC<SavedLocationsListProps> = ({
+  locations,
+  onRemove,
+  onRefetch,
+  onFetchSuccess,
+  onFetchError,
+}) => {
   return (
     <ListWrapper>
-      {MOCK_LOCATIONS.map((location) => (
-        <SavedLocationsItem key={location.id} location={location} />
-      ))}
+      {locations.length === 0 ? (
+        <EmptyState>Список пуст. Нажмите «Сохранить» на карточке погоды.</EmptyState>
+      ) : (
+        locations.map((location) => (
+          <SavedLocationsItem
+            key={location.id}
+            location={location}
+            onRemove={onRemove}
+            onRefetch={onRefetch}
+            onStartFetch={onRefetch}
+            onFetchSuccess={onFetchSuccess}
+            onFetchError={onFetchError}
+          />
+        ))
+      )}
     </ListWrapper>
   );
 };

@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const ListWrapper = styled.div`
   display: flex;
@@ -121,4 +121,41 @@ export const ConditionTag = styled.div`
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--color-text, #0f172a);
+`;
+
+const pulse = keyframes`
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+`;
+
+export const SkeletonBar = styled.div<{ $width?: string; $height?: string }>`
+  width: ${({ $width }) => $width ?? '100px'};
+  height: ${({ $height }) => $height ?? '24px'};
+  border-radius: 8px;
+  background-color: #e2e8f0;
+  animation: ${pulse} 1.5s ease-in-out infinite;
+`;
+
+export const ErrorText = styled.p`
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #dc2626;
+`;
+
+export const RetryButton = styled.button`
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--color-text, #0f172a);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-primary, #2457f5);
+    color: var(--color-primary, #2457f5);
+  }
 `;

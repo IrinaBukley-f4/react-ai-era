@@ -1,4 +1,11 @@
-import type { DailyForecastItem, SearchPayload, Units, WeatherData } from '../../utils/types';
+import type {
+  DailyForecastItem,
+  SavedLocation,
+  SavedWeatherSnapshot,
+  SearchPayload,
+  Units,
+  WeatherData,
+} from '../../utils/types';
 import CurrentWeatherCard from '../CurrentWeatherCard/CurrentWeatherCard';
 import DailyForecastCard from '../DailyForecastCard/DailyForecastCard';
 import SavedLocationsList from '../SavedLocationsList/SavedLocationsList';
@@ -13,16 +20,32 @@ interface MainProps {
   forecast: DailyForecastItem[];
   isLoading: boolean;
   error: string | null;
+  isSaved: boolean;
+  onToggleSave: () => void;
+  locations: SavedLocation[];
+  onRemoveLocation: (id: string) => void;
+  onRefetchLocation: (id: string) => void;
+  onStartFetchLocation: (id: string) => void;
+  onFetchSuccess: (id: string, weather: SavedWeatherSnapshot) => void;
+  onFetchError: (id: string, error: string) => void;
 }
 
 const Main = ({
   onSearch,
-  units,
   onUnitsChange,
   weather,
+  units,
   forecast,
   isLoading,
   error,
+  isSaved,
+  onToggleSave,
+  locations,
+  onRemoveLocation,
+  onRefetchLocation,
+  onStartFetchLocation,
+  onFetchSuccess,
+  onFetchError,
 }: MainProps) => {
   return (
     <MainWrapper>
@@ -34,12 +57,20 @@ const Main = ({
             units={units}
             isLoading={isLoading}
             error={error}
-            onToggleSave={() => {}}
+            isSaved={isSaved}
+            onToggleSave={onToggleSave}
           />
           <DailyForecastCard forecast={forecast} units={units} isLoading={isLoading} />
         </LeftColumn>
         <RightColumn>
-          <SavedLocationsList />
+          <SavedLocationsList
+            locations={locations}
+            onRemove={onRemoveLocation}
+            onRefetch={onRefetchLocation}
+            onStartFetch={onStartFetchLocation}
+            onFetchSuccess={onFetchSuccess}
+            onFetchError={onFetchError}
+          />
         </RightColumn>
       </MainContainer>
     </MainWrapper>

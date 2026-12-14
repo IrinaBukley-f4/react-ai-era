@@ -57,6 +57,8 @@ export const fetchWeatherByCity = async (
     weather: {
       cityName: name,
       country: country ?? '',
+      latitude: latitude,
+      longitude: longitude,
       temp: Math.round(current.temperature_2m),
       apparentTemp: Math.round(current.apparent_temperature),
       humidity: current.relative_humidity_2m,
@@ -65,5 +67,30 @@ export const fetchWeatherByCity = async (
       code: current.weather_code,
     },
     forecast: mapForecastData(daily),
+  };
+};
+export const fetchWeatherByCoords = async (
+  latitude: number,
+  longitude: number,
+  units: Units,
+  signal?: AbortSignal,
+): Promise<{ tempC: number; code: number; fetchedAt: number }> => {
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+    current: 'temperature_2m,weather_code',
+    timezone: 'auto',
+    ...(units === 'imperial' ? { temperature_unit: 'fahrenheit' } : {}),
+  });
+
+  const response = await fetch(WEATHER_API_URL + params.toString(), { signal });
+  if (!response.ok) throw createHttpError(response.status);
+
+  const { current } = await response.json();
+
+  return {
+    tempC: Math.round(current.temperature_2m),
+    code: current.weather_code,
+    fetchedAt: Date.now(),
   };
 };

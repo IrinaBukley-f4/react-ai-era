@@ -59,7 +59,7 @@ export const fetchWeatherByCity = async (
       country: country ?? '',
       latitude: latitude,
       longitude: longitude,
-      temp: Math.round(current.temperature_2m),
+      tempC: Math.round(current.temperature_2m),
       apparentTemp: Math.round(current.apparent_temperature),
       humidity: current.relative_humidity_2m,
       wind: Math.round(current.wind_speed_10m),

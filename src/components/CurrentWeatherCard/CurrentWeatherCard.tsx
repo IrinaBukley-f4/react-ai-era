@@ -38,7 +38,7 @@ const CurrentWeatherCard: React.FC<CurrentWeatherCardProps> = ({
     );
   if (!weather) return null;
 
-  const { cityName, country, temp, apparentTemp, humidity, pressure, wind, code } = weather;
+  const { cityName, country, tempC, apparentTemp, humidity, pressure, wind, code } = weather;
   const { label, icon } = getWeatherInfo(code);
   const tempUnit = units === 'imperial' ? '°F' : '°C';
   const windUnit = units === 'imperial' ? 'mph' : 'м/с';
@@ -53,7 +53,7 @@ const CurrentWeatherCard: React.FC<CurrentWeatherCardProps> = ({
       />
       <MainWeatherRow>
         <TemperatureValue>
-          {Math.round(temp)}
+          {Math.round(tempC)}
           {tempUnit}
         </TemperatureValue>
         <ConditionBadge>

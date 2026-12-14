@@ -24,7 +24,7 @@ export interface WeatherData {
   country?: string;
   latitude: number;
   longitude: number;
-  temp: number;
+  tempC: number;
   apparentTemp: number;
   humidity: number;
   pressure: number;

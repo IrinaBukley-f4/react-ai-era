@@ -5,10 +5,9 @@ import { createSavedLocation } from '../utils/createSavedLocation';
 
 const STORAGE_KEY = 'weather_saved_locations';
 
-type LocationsAction =
+export type LocationsAction =
   | { type: 'ADD'; payload: SavedLocation }
   | { type: 'REMOVE'; payload: string }
-  | { type: 'START_FETCH'; payload: string }
   | { type: 'REQUEST_REFETCH'; payload: string }
   | { type: 'FETCH_SUCCESS'; payload: { id: string; weather: SavedWeatherSnapshot } }
   | { type: 'FETCH_ERROR'; payload: { id: string; error: string } };
@@ -19,7 +18,7 @@ const isSameCoords = (
 ): boolean =>
   Math.abs(a.latitude - b.latitude) < 0.01 && Math.abs(a.longitude - b.longitude) < 0.01;
 
-const hydrateLocations = (stored: SavedLocation[]): SavedLocation[] =>
+export const hydrateLocations = (stored: SavedLocation[]): SavedLocation[] =>
   stored.map((item) => ({
     ...item,
     status: 'loading',
@@ -27,7 +26,10 @@ const hydrateLocations = (stored: SavedLocation[]): SavedLocation[] =>
     error: undefined,
   }));
 
-const locationsReducer = (state: SavedLocation[], action: LocationsAction): SavedLocation[] => {
+export const locationsReducer = (
+  state: SavedLocation[],
+  action: LocationsAction,
+): SavedLocation[] => {
   switch (action.type) {
     case 'ADD':
       if (state.some((item) => isSameCoords(item, action.payload))) {

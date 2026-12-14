@@ -101,3 +101,46 @@
 - **Decision & justification:** Вариант C — падение одной локации не роняет список, сохраняется работоспособность остальных. Тестовая кнопка в `Footer` (обёрнут в boundary), чтобы продемонстрировать работу boundary. «Попробовать снова» — сброс состояния boundary (не перезагрузка страницы).
 - **Concepts explained:** Разница между фазой рендера (`getDerivedStateFromError`) и фазой фиксации (`componentDidCatch`); почему ошибка в `onClick` не ловится boundary; как `ErrorTrigger` бросает ошибку в рендере через `shouldThrow`.
 - **TODO:** Feature 8 — тесты (Vitest + RTL), покрытие ≥80% statements.
+
+## 2026-12-14 — Стратегия тестирования (Feature 8)
+
+- **Did:** Определена стратегия тестирования: начать с чистых утилит и редьюсера, затем хуки, затем компоненты и интеграционные сценарии.
+- **Options considered:** Порядок покрытия (утилиты → редьюсер → хуки → компоненты → App); стратегия моков (spyOn fetch для API-слоя vs vi.mock weatherApi для компонентов); что считать «поведением, видимым пользователю».
+- **Decision & justification:**
+  - Порядок: `weather-code.ts`, `error-mes.ts` → `locationsReducer` → `useLocalStorage` → `useSavedLocations` / `useWeatherSearch` → `CurrentWeatherCard`, `SavedLocationsItem`, `SearchBar`, `ErrorBoundary`, `ErrorTrigger` → `App` (интеграционные).
+  - Моки: комбинированная стратегия — `vi.spyOn(globalThis, 'fetch')` для тестов `weatherApi` (проверка URL и обработки ответов), `vi.mock('../../utils/weatherApi')` для компонентных тестов (мокаем функции, чтобы не зависеть от сети).
+  - Поведение, видимое пользователю: наличие текста ошибки, скелетона, карточки с температурой; проверка `aria-label`/`role`; не проверять внутренние вызовы `dispatch` напрямую (кроме тестов редьюсера).
+- **Concepts explained:** Разница между тестированием API-слоя (spyOn fetch) и компонентов (vi.mock weatherApi); почему `renderHook` + `waitFor` нужны для хуков с `useEffect`; почему тесты редьюсера — самые простые и дают много покрытия.
+- **TODO:** Написать тесты (начать с `weather-code.ts` и `error-mes.ts`).
+
+## 2026-12-14 — Тесты утилит (weather-code, error-mes)
+
+- **Did:** Написаны тесты для `getWeatherInfo` (все коды + fallback) и `error-mes` (createHttpError, getErrorMessage для всех типов ошибок). Использован `it.each` для параметризации.
+- **Options considered:** Проверять конкретные иконки vs `toBeTruthy()`; покрывать ли пустой `error.message`.
+- **Decision & justification:** Иконки проверяются через `toBeTruthy()` — иконка не влияет на логику, достаточно, что она есть. Добавлен тест для пустого `error.message` (ветка `error instanceof Error && error.message`).
+- **Concepts explained:** `it.each` для параметризации тестов; покрытие ветвей (branch coverage) через тесты с разными входными данными.
+- **TODO:** Тесты для `locationsReducer` (чистая функция, действия ADD/REMOVE/START_FETCH/REQUEST_REFETCH/FETCH_SUCCESS/FETCH_ERROR).
+
+## 2026-12-14 — Тесты useLocalStorage
+
+- **Did:** Написаны тесты для `useLocalStorage`: чтение из `localStorage`, `initialValue`, сохранение при изменении, функциональный updater, повреждённый JSON. Использован `renderHook` + `act`, очистка `localStorage` в `beforeEach`.
+- **Options considered:** Ожидать удаления ключа при повреждённом JSON vs перезаписи `initialValue`; проверять `Array.isArray` vs `length === 2`.
+- **Decision & justification:** При повреждённом JSON ключ перезаписывается `initialValue` (через `useEffect`), а не остаётся удалённым. Обоснование: `useEffect` синхронизирует состояние с `localStorage` при каждом изменении, гарантируя валидность данных.
+- **Concepts explained:** `renderHook` и `act` для тестирования хуков; функциональный updater в `useState`; почему `useEffect` срабатывает при монтировании и перезаписывает `localStorage`.
+- **TODO:** Тесты для `useSavedLocations` (хук с редьюсером), затем компоненты.
+
+## 2026-12-14 — Тесты useSavedLocations, все тесты зелёные
+
+- **Did:** Написаны тесты для `useSavedLocations` (гидратация, toggleLocation, removeLocation, refetchLocation, completeFetchSuccess/Error, isLocationSaved, синхронизация с localStorage). Все 53 теста в 6 файлах проходят.
+- **Options considered:** Поле `temp` vs `tempC` в `WeatherData`; конвертация imperial → °C в `createSavedLocation`.
+- **Decision & justification:** Поле в `WeatherData` переименовано в `tempC` для консистентности с `SavedLocation.weather.tempC`. Конвертация imperial → °C выполняется в `createSavedLocation`. `crypto.randomUUID` замокан в тестах через `vi.spyOn`.
+- **Concepts explained:** `renderHook` + `act` для тестирования хуков с `useReducer`; `vi.spyOn(crypto, 'randomUUID')` для детерминированных id; синхронизация с `localStorage` через `useEffect`.
+- **TODO:** Компонентные тесты (`CurrentWeatherCard`, `SavedLocationsItem`, `SearchBar`, `ErrorBoundary`, `ErrorTrigger`), затем `App` (интеграционные).
+
+## 2026-12-14 — Компонентные тесты (ErrorBoundary, CurrentWeatherCard, SearchBar)
+
+- **Did:** Написаны тесты для `ErrorBoundary` + `ErrorTrigger` (перехват ошибки рендера, сброс, `onReset`), `CurrentWeatherCard` (loading скелетон, error alert, metric/imperial, кнопка «Сохранить»), `SearchBar` (сабмит с `trim`, пустой ввод, смена единиц). Добавлен тест на `aria-busy` для скелетона.
+- **Options considered:** Проверять скелетон через `aria-busy` vs просто «что-то есть»; передавать ли `tempC: 68` в imperial-тесте или конвертировать.
+- **Decision & justification:** Тест скелетона усилен проверкой `aria-busy="true"`. В `SearchBar` проверяется `trim` и очистка поля после сабмита. В `ErrorBoundary` — `console.error` замокан через `vi.spyOn`, чтобы не засорять вывод.
+- **Concepts explained:** `vi.spyOn(console, 'error').mockImplementation(() => {})` для подавления логов; `fireEvent.click` для кнопок; `getByRole('alert')` для проверки fallback.
+- **TODO:** Тесты для `SavedLocationsItem` (уже есть, но проверить конвертацию imperial), `App` (интеграционные), проверить покрытие (`pnpm coverage`).

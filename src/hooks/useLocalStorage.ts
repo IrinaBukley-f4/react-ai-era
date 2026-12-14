@@ -15,7 +15,9 @@ export const useLocalStorage = <T>(key: string, initialValue: T) => {
   useEffect(() => {
     try {
       window.localStorage.setItem(key, JSON.stringify(storedValue));
-    } catch {}
+    } catch {
+      // ignore errors
+    }
   }, [key, storedValue]);
 
   return [storedValue, setStoredValue] as const;

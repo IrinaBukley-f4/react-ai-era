@@ -32,7 +32,7 @@ export const Logo = styled.div`
     width: auto;
   }
 
-  span {
+  h1 {
     font-size: 1.25rem;
     font-weight: 700;
     color: #0f172a;

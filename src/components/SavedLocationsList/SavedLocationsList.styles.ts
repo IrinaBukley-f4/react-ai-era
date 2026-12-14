@@ -9,9 +9,13 @@ export const ListWrapper = styled.ul`
   flex-direction: column;
   gap: 16px;
   width: 100%;
+  @media (max-width: 900px) {
+    max-height: none;
+    overflow-y: visible;
+  }
 `;
 export const EmptyState = styled.p`
-  margin: 0;
+  margin: 15px 0 0 0;
   padding: 16px;
   text-align: center;
   font-size: 0.875rem;

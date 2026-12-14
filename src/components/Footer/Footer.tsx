@@ -5,7 +5,7 @@ import {
   FooterCenter,
   FooterRight,
   FooterLink,
-  TestButton,
+  StyledErrorTrigger,
 } from './Footer.styles';
 
 const Footer = () => {
@@ -31,8 +31,7 @@ const Footer = () => {
           <FooterLink href="https://rs.school" target="_blank" rel="noopener noreferrer">
             RS School
           </FooterLink>
-
-          <TestButton type="button">test-btn</TestButton>
+          <StyledErrorTrigger />
         </FooterRight>
       </FooterContainer>
     </FooterWrapper>

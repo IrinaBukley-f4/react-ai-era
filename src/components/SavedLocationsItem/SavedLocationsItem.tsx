@@ -24,7 +24,6 @@ interface SavedLocationsItemProps {
   location: SavedLocation;
   onRemove: (id: string) => void;
   onRefetch: (id: string) => void;
-  onStartFetch: (id: string) => void;
   onFetchSuccess: (id: string, weather: SavedWeatherSnapshot) => void;
   onFetchError: (id: string, error: string) => void;
 }

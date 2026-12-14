@@ -81,3 +81,23 @@
   - `TOGGLE` получает **готовый** `SavedLocation` (App формирует полный объект с id, name, coords, units, weather). Редьюсер только проверяет наличие по координатам и добавляет/удаляет. Обоснование: редьюсер остаётся чистым и не занимается бизнес-логикой (формированием объекта).
   - Смена единиц у сохранённой локации **не планируется**. `idle` используется только как триггер для начальной загрузки из `localStorage` (когда данные могли устареть) и при необходимости перезапроса.
 - **TODO:** Написать `useReducer`, `useLocalStorage`, обновить `SavedLocationsList`.
+
+## 2026-12-14 — Feature 4 и Feature 6 (per-item fetch) завершены, дизайн Feature 7
+
+- **Did:** Завершены Feature 4 (сохранённые локации, `useReducer`, `useLocalStorage`) и Feature 6 (per-item fetch через `useEffect` в `SavedLocationsItem` с `AbortController`). Исправлены: `tempC` хранится в °C, отображение конвертирует в °F при imperial; `loading` используется; дублирование действий устранено.
+- **Options considered:** Где ставить `ErrorBoundary` — на `LeftColumn` и `RightColumn` (A), на весь `Main` (B), на `LeftColumn` и каждый `SavedLocationsItem` (C).
+- **Decision & justification:**
+  - `ErrorBoundary` — **Вариант C**: обернуть `LeftColumn` (поиск) и **каждый** `SavedLocationsItem` отдельно. Обоснование: падение одной локации не роняет весь список, сохраняется работоспособность остальных.
+  - Тестовая кнопка-триггер — в футере.
+  - Fallback: «Упс, что-то пошло не так» + кнопка «Попробовать снова».
+  - «Попробовать снова» — **сброс состояния boundary** (не перезагрузка страницы), чтобы можно было попробовать отрендерить компонент заново.
+- **Concepts explained:** `ErrorBoundary` — единственный классовый компонент, потому что хуки не умеют ловить ошибки рендера. `getDerivedStateFromError` обновляет состояние, `componentDidCatch` логирует ошибку.
+- **TODO:** Реализовать `ErrorBoundary` осознанно (не сгенерированный AI), подключить в `Main`, добавить тестовую кнопку в `Footer`, написать fallback UI.
+
+## 2026-12-14 — Feature 7 завершена (Error Boundary)
+
+- **Did:** Реализован `ErrorBoundary` (классовый компонент) с `getDerivedStateFromError` и `componentDidCatch`. Подключён в трёх местах: вокруг `LeftColumn` (SearchBar + CurrentWeatherCard + DailyForecastCard), вокруг каждого `SavedLocationsItem` (в `SavedLocationsList`), вокруг `Footer`. `ErrorTrigger` — компонент с `shouldThrow`, который бросает ошибку в рендере. Тестовая кнопка — в `Footer`. Fallback: заголовок (`fallbackTitle` или «Что-то пошло не так»), сообщение ошибки, кнопка «Попробовать снова» (сброс состояния boundary через `setState`).
+- **Options considered:** Где ставить boundary — на `LeftColumn` и `RightColumn` (A), на весь `Main` (B), на `LeftColumn` и каждый `SavedLocationsItem` (C).
+- **Decision & justification:** Вариант C — падение одной локации не роняет список, сохраняется работоспособность остальных. Тестовая кнопка в `Footer` (обёрнут в boundary), чтобы продемонстрировать работу boundary. «Попробовать снова» — сброс состояния boundary (не перезагрузка страницы).
+- **Concepts explained:** Разница между фазой рендера (`getDerivedStateFromError`) и фазой фиксации (`componentDidCatch`); почему ошибка в `onClick` не ловится boundary; как `ErrorTrigger` бросает ошибку в рендере через `shouldThrow`.
+- **TODO:** Feature 8 — тесты (Vitest + RTL), покрытие ≥80% statements.

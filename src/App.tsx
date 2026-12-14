@@ -5,6 +5,7 @@ import Main from './components/Main/Main';
 import Footer from './components/Footer/Footer';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import { useSavedLocations } from './hooks/useSavedLocations';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 
 export function App() {
   const { units, weather, forecast, isLoading, error, startSearch, handleUnitsChange } =
@@ -36,11 +37,12 @@ export function App() {
         onToggleSave={() => weather && toggleLocation(weather, units)}
         onRemoveLocation={removeLocation}
         onRefetchLocation={refetchLocation}
-        onStartFetchLocation={refetchLocation}
         onFetchSuccess={completeFetchSuccess}
         onFetchError={completeFetchError}
       />
-      <Footer />
+      <ErrorBoundary>
+        <Footer />
+      </ErrorBoundary>
     </AppLayout>
   );
 }

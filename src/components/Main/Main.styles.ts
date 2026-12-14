@@ -6,6 +6,10 @@ export const MainWrapper = styled.main`
   width: 100%;
   display: flex;
   overflow: hidden;
+  @media (max-width: 900px) {
+    height: auto;
+    overflow: visible;
+  }
 `;
 
 export const MainContainer = styled.div`
@@ -20,9 +24,10 @@ export const MainContainer = styled.div`
   gap: 24px;
   min-height: 0;
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    overflow-y: auto;
+    height: auto;
+    overflow: visible;
   }
 `;
 
@@ -34,6 +39,11 @@ export const LeftColumn = styled.section`
   min-height: 0;
   overflow-y: auto;
   padding-right: 4px;
+  @media (max-width: 900px) {
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+  }
 `;
 
 export const RightColumn = styled.aside`
@@ -53,4 +63,18 @@ export const RightColumn = styled.aside`
     background-color: rgba(100, 116, 139, 0.3);
     border-radius: 3px;
   }
+
+  @media (max-width: 900px) {
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+  }
+`;
+
+export const ListTitle = styled.h2`
+  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text, #0f172a);
+  line-height: 1.2;
 `;

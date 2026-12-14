@@ -8,9 +8,10 @@ import type {
 } from '../../utils/types';
 import CurrentWeatherCard from '../CurrentWeatherCard/CurrentWeatherCard';
 import DailyForecastCard from '../DailyForecastCard/DailyForecastCard';
+import ErrorBoundary from '../ErrorBoundary/ErrorBoundary';
 import SavedLocationsList from '../SavedLocationsList/SavedLocationsList';
 import SearchBar from '../SearchBar/SearchBar';
-import { LeftColumn, MainContainer, MainWrapper, RightColumn } from './Main.styles';
+import { LeftColumn, ListTitle, MainContainer, MainWrapper, RightColumn } from './Main.styles';
 
 interface MainProps {
   onSearch: (payload: SearchPayload) => void;
@@ -25,7 +26,6 @@ interface MainProps {
   locations: SavedLocation[];
   onRemoveLocation: (id: string) => void;
   onRefetchLocation: (id: string) => void;
-  onStartFetchLocation: (id: string) => void;
   onFetchSuccess: (id: string, weather: SavedWeatherSnapshot) => void;
   onFetchError: (id: string, error: string) => void;
 }
@@ -43,7 +43,6 @@ const Main = ({
   locations,
   onRemoveLocation,
   onRefetchLocation,
-  onStartFetchLocation,
   onFetchSuccess,
   onFetchError,
 }: MainProps) => {
@@ -51,23 +50,25 @@ const Main = ({
     <MainWrapper>
       <MainContainer>
         <LeftColumn>
-          <SearchBar onSearch={onSearch} units={units} onUnitsChange={onUnitsChange} />
-          <CurrentWeatherCard
-            weather={weather}
-            units={units}
-            isLoading={isLoading}
-            error={error}
-            isSaved={isSaved}
-            onToggleSave={onToggleSave}
-          />
-          <DailyForecastCard forecast={forecast} units={units} isLoading={isLoading} />
+          <ErrorBoundary>
+            <SearchBar onSearch={onSearch} units={units} onUnitsChange={onUnitsChange} />
+            <CurrentWeatherCard
+              weather={weather}
+              units={units}
+              isLoading={isLoading}
+              error={error}
+              isSaved={isSaved}
+              onToggleSave={onToggleSave}
+            />
+            <DailyForecastCard forecast={forecast} units={units} isLoading={isLoading} />
+          </ErrorBoundary>
         </LeftColumn>
         <RightColumn>
+          <ListTitle>Сохраненные локации</ListTitle>
           <SavedLocationsList
             locations={locations}
             onRemove={onRemoveLocation}
             onRefetch={onRefetchLocation}
-            onStartFetch={onStartFetchLocation}
             onFetchSuccess={onFetchSuccess}
             onFetchError={onFetchError}
           />

@@ -67,6 +67,23 @@ const locationsReducer = (state: SavedLocation[], action: LocationsAction): Save
   }
 };
 
+const checkLocationSaved = (locations: SavedLocation[], weather: WeatherData | null): boolean =>
+  Boolean(weather && locations.some((item) => isSameCoords(item, weather)));
+
+const handleToggleLocation = (
+  locations: SavedLocation[],
+  weather: WeatherData,
+  units: Units,
+  dispatch: React.Dispatch<LocationsAction>,
+) => {
+  const existing = locations.find((item) => isSameCoords(item, weather));
+  if (existing) {
+    dispatch({ type: 'REMOVE', payload: existing.id });
+    return;
+  }
+  dispatch({ type: 'ADD', payload: createSavedLocation(weather, units) });
+};
+
 export const useSavedLocations = () => {
   const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(STORAGE_KEY, []);
 
@@ -77,23 +94,13 @@ export const useSavedLocations = () => {
   }, [locations, setStoredLocations]);
 
   const isLocationSaved = useCallback(
-    (weather: WeatherData | null): boolean => {
-      if (!weather) return false;
-      return locations.some((item) => isSameCoords(item, weather));
-    },
+    (weather: WeatherData | null) => checkLocationSaved(locations, weather),
     [locations],
   );
 
   const toggleLocation = useCallback(
-    (weather: WeatherData, units: Units) => {
-      const existing = locations.find((item) => isSameCoords(item, weather));
-
-      if (existing) {
-        dispatch({ type: 'REMOVE', payload: existing.id });
-        return;
-      }
-      dispatch({ type: 'ADD', payload: createSavedLocation(weather, units) });
-    },
+    (weather: WeatherData, units: Units) =>
+      handleToggleLocation(locations, weather, units, dispatch),
     [locations],
   );
 

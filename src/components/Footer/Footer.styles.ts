@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import ErrorTrigger from '../ErrorTrigger/ErrorTrigger';
 
 export const FooterWrapper = styled.footer`
   flex-shrink: 0;
@@ -78,7 +79,7 @@ export const FooterLink = styled.a`
   }
 `;
 
-export const TestButton = styled.button`
+export const StyledErrorTrigger = styled(ErrorTrigger)`
   padding: 4px 10px;
   font-size: 0.75rem;
   font-family: inherit;

@@ -1,20 +1,49 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { GlobalStyle } from './styles/GlobalStyle';
+import Header from './components/Header/Header';
+import { AppLayout } from './styles/App.styles';
+import Main from './components/Main/Main';
+import Footer from './components/Footer/Footer';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { useSavedLocations } from './hooks/useSavedLocations';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
+
 export function App() {
+  const { units, weather, forecast, isLoading, error, startSearch, handleUnitsChange } =
+    useWeatherSearch();
+  const {
+    locations,
+    toggleLocation,
+    removeLocation,
+    refetchLocation,
+    isLocationSaved,
+    completeFetchSuccess,
+    completeFetchError,
+  } = useSavedLocations();
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <AppLayout>
+      <GlobalStyle />
+      <Header />
+      {/* состояние опсутить в Main */}
+      <Main
+        units={units}
+        onUnitsChange={handleUnitsChange}
+        onSearch={startSearch}
+        weather={weather}
+        forecast={forecast}
+        isLoading={isLoading}
+        error={error}
+        locations={locations}
+        isSaved={isLocationSaved(weather)}
+        onToggleSave={() => weather && toggleLocation(weather, units)}
+        onRemoveLocation={removeLocation}
+        onRefetchLocation={refetchLocation}
+        onFetchSuccess={completeFetchSuccess}
+        onFetchError={completeFetchError}
+      />
+      <ErrorBoundary>
+        <Footer />
+      </ErrorBoundary>
+    </AppLayout>
   );
 }

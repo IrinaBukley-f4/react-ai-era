@@ -72,7 +72,7 @@ export const fetchWeatherByCity = async (
 export const fetchWeatherByCoords = async (
   latitude: number,
   longitude: number,
-  units: Units,
+  _units: Units,
   signal?: AbortSignal,
 ): Promise<{ tempC: number; code: number; fetchedAt: number }> => {
   const params = new URLSearchParams({
@@ -80,7 +80,6 @@ export const fetchWeatherByCoords = async (
     longitude: String(longitude),
     current: 'temperature_2m,weather_code',
     timezone: 'auto',
-    ...(units === 'imperial' ? { temperature_unit: 'fahrenheit' } : {}),
   });
 
   const response = await fetch(WEATHER_API_URL + params.toString(), { signal });

@@ -24,6 +24,7 @@ export function App() {
     <AppLayout>
       <GlobalStyle />
       <Header />
+      {/* состояние опсутить в Main */}
       <Main
         units={units}
         onUnitsChange={handleUnitsChange}

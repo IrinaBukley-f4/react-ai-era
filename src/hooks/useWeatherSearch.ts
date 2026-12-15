@@ -3,9 +3,13 @@ import type { DailyForecastItem, SearchPayload, Units, WeatherData } from '../ut
 import { getErrorMessage } from '../utils/error-mes';
 import { fetchWeatherByCity } from '../utils/weatherApi';
 
+interface SearchRequest extends SearchPayload {
+  requestId: number;
+}
+
 export const useWeatherSearch = () => {
   const [units, setUnits] = useState<Units>('metric');
-  const [searchResult, setSearchResult] = useState<SearchPayload | null>(null);
+  const [searchResult, setSearchResult] = useState<SearchRequest | null>(null);
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [forecast, setForecast] = useState<DailyForecastItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -16,12 +20,17 @@ export const useWeatherSearch = () => {
     setForecast([]);
     setError(null);
     setIsLoading(true);
-    setSearchResult({ ...payload });
+    setSearchResult((prev) => ({
+      ...payload,
+      requestId: (prev?.requestId ?? 0) + 1,
+    }));
   };
 
   const handleUnitsChange = (newUnits: Units) => {
     setUnits(newUnits);
-    if (searchResult?.city) startSearch({ city: searchResult.city, units: newUnits });
+    if (searchResult?.city && newUnits !== searchResult.units) {
+      startSearch({ city: searchResult.city, units: newUnits });
+    }
   };
 
   useEffect(() => {
@@ -43,7 +52,7 @@ export const useWeatherSearch = () => {
       });
 
     return () => controller.abort();
-  }, [searchResult?.city, searchResult?.units]);
+  }, [searchResult?.city, searchResult?.units, searchResult?.requestId]);
 
   return { units, weather, forecast, isLoading, error, startSearch, handleUnitsChange };
 };

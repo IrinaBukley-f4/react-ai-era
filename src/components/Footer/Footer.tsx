@@ -1,4 +1,4 @@
-import { Copyright, FooterWrapper, GitHubLink } from './Footer';
+import { Copyright, FooterWrapper, GitHubLink } from './Footer.style';
 
 export const Footer = () => {
   return (

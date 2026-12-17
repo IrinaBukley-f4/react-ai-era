@@ -39,3 +39,11 @@
 - **Decision & justification:** Option B + D; Header separate component with logo + Link-based navigation; Layout renders <Header /> + <Outlet />; styled-components used for styling (student preference for CSS-in-JS). ListPage placeholder «List — будет список персонажей»; AboutPage with author info and RS School link; NotFoundPage with error message and «back to app» link.
 - **Concepts explained:** Page components as route elements; Layout with Outlet renders active page; Link for in-app navigation; Header as reusable shell component; styled-components as CSS-in-JS styling option (note: outside the listed task stack "plain React + CSS").
 - **TODO:** Implement Header.tsx with styled-components, update Layout.tsx to use Header, update main.tsx + App.tsx with BrowserRouter + nested Routes.
+
+## 2026-12-17 — Feature 2 complete
+
+- **Did:** React Router v7.18.8 installed; BrowserRouter in main.tsx; nested routes (Layout parent + children index/about/*); Layout renders <Header /> + <Outlet />; Header with logo + Link '/', '/about'; ListPage/AboutPage/NotFoundPage placeholders created; Header.tsx connected to Header.ts styled-components; commit c548790 "feat: init router setup".
+- **Options considered:** react-router-dom v8 vs latest available v7.18.8; commit now vs later.
+- **Decision & justification:** v8 не доступно в реестре, взяли v7.18.8 (последняя); коммит сделан после проверки格式/линта.
+- **Concepts explained:** react-router-dom v7 API (Routes/Route/Link/Outlet/BrowserRouter); nested route tree with index and splat routes.
+- **TODO:** Start Feature 3: list with URL-synced pagination; Feature 5: search in URL; Feature 4: master-detail via Outlet.

@@ -1,5 +1,5 @@
 import logo from '../../assets/logo.png';
-import { HeaderWrapper, LogoImg, LogoLink, Nav, NavItem } from './Header';
+import { HeaderWrapper, LogoImg, LogoLink, Nav, NavItem } from './Header.style';
 
 export const Header = () => {
   return (

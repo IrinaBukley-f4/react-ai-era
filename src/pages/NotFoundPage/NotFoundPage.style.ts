@@ -52,7 +52,7 @@ export const NotFoundImage = styled.img`
   height: auto;
   display: block;
   border-radius: 16px;
-  background: #ffffff;          /* картинка с белым фоном — оставляем белую подложку */
+  background: #ffffff;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
   animation: ${float} 4s ease-in-out infinite;
 `;
@@ -86,7 +86,9 @@ export const BackLink = styled(Link)`
   color: #0b1220;
   background: linear-gradient(90deg, #ffcb05, #ffd93d);
   box-shadow: 0 6px 24px rgba(255, 203, 5, 0.45);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 
   &:hover {
     transform: translateY(-2px);

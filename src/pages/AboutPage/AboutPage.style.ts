@@ -110,7 +110,9 @@ export const MagicLink = styled.a`
   color: #0b1220;
   background: linear-gradient(90deg, #ffcb05, #ffd93d);
   box-shadow: 0 6px 24px rgba(255, 203, 5, 0.45);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 
   &:hover {
     transform: translateY(-2px) scale(1.02);

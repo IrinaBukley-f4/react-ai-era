@@ -7,7 +7,7 @@ export const Page = styled.div`
 `;
 
 export const Main = styled.main`
-  flex: 1;                 /* ключевое: растягивается и толкает футер вниз */
+  flex: 1; /* ключевое: растягивается и толкает футер вниз */
   padding: 24px;
   display: flex;
   flex-direction: column;

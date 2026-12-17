@@ -22,8 +22,11 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@types/styled-components": "^5.1.36",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "react-router-dom": "7.18.8",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

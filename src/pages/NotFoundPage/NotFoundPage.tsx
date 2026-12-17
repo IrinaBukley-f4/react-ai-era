@@ -7,7 +7,7 @@ export const NotFoundPage = () => {
       <ImageWrap>
         <NotFoundImage src={notFoundImg} alt="404 — страница не найдена" />
       </ImageWrap>
-      
+
       <Message>Упс! Такой страницы нет. Похоже, покемон свернулся клубком и спрятал её.</Message>
 
       <BackLink to="/">← Вернуться к каталогу</BackLink>

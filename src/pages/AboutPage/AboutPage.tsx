@@ -29,8 +29,7 @@ export const AboutPage = () => {
           <Role>Студентка RS School · React Course</Role>
           <Bio>
             Учебный SPA-каталог покемонов, созданный в рамках курса RS School React. Демонстрирует
-            клиентский роутинг, вложенные layout'ы, master-detail через <code>Outlet</code> и
-            синхронизацию состояния с URL.
+            клиентский роутинг, вложенные layout-компоненты, master-detail через <code>Outlet</code> и синхронизацию состояния с URL.
           </Bio>
         </Info>
       </Card>

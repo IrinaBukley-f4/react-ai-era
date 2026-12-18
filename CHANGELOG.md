@@ -55,3 +55,11 @@
 - **Decision & justification:** AboutPage satisfies Feature 6 (author info + RS School link); NotFoundPage satisfies Feature 7 (404 with clear message + back link); ListPage will be populated when data-fetching logic is added in Feature 3.
 - **Concepts explained:** JSX with styled-components; Link with query params; JSX structure for error pages.
 - **TODO:** E2E scope (DP4); start Feature 3 implementation.
+
+## 2026-12-18 — Feature 3 implementation choices
+
+- **Did:** Decided on API layer and hook structure for list with URL-synced pagination and search.
+- **Options considered:** API file location (src/api/ vs inline), data fetching pattern (custom hook vs inline useEffect), pagination UI (Prev/Next + numbers vs just Prev/Next), search debounce (useDeferredValue/custom vs none), API choice (Rick & Morty vs PokéAPI).
+- **Decision & justification:** src/api/characters.ts for API layer; useCharacters(page, search) custom hook for data fetching; Prev/Next + page numbers for pagination; debounced search with useDeferredValue/custom; PokéAPI (https://pokeapi.co/) for Pokémon data.
+- **Concepts explained:** URL schema with query params (?page=N&search=term); useSearchParams for reading/writing URL state; custom hook for data fetching with AbortController cleanup; pagination controls generating Links with updated search params.
+- **TODO:** Implement API types, fetch function, custom hook, ListPage with pagination and search.

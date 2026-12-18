@@ -20,6 +20,8 @@ import { ListPage } from './pages/ListPage/ListPage.tsx';
 import { AboutPage } from './pages/AboutPage/AboutPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage.tsx';
 
+import './index.css';
+
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
   throw new Error('Root element #root was not found in index.html');
@@ -32,8 +34,8 @@ createRoot(rootElement).render(
         <Route path="/" element={<Layout />}>
           <Route index element={<ListPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="*" element={<NotFoundPage />} />
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

@@ -21,6 +21,7 @@ import { AboutPage } from './pages/AboutPage/AboutPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage.tsx';
 
 import './index.css';
+import { DetailOverlay } from './components/DetailOverlay/DetailOverlay.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -32,10 +33,12 @@ createRoot(rootElement).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<ListPage />} />
+          <Route path="/" element={<ListPage />}>
+            <Route path="character/:id" element={<DetailOverlay />} />
+          </Route>
           <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
-        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

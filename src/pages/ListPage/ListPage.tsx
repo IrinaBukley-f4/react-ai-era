@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useDeferredValue } from 'react';
+import { Outlet, useSearchParams, Link } from 'react-router-dom';
 import { useCharacters } from '../../hooks/useCharacters';
+
 import {
   Wrapper,
   Title,
@@ -52,20 +53,28 @@ const SearchSection = ({
 
 const CharactersGrid = ({
   characters,
+  page,
+  deferredSearch,
 }: {
   characters: { id: number; name: string; image: string }[];
+  page: number;
+  deferredSearch: string;
 }) => (
   <CardsGrid>
     {characters.map((c) => (
       <CardItem key={c.id}>
-        <CardImage
-          src={c.image}
-          alt={c.name}
-          onError={(e) => {
-            e.currentTarget.src = '/favicon.svg';
-          }}
-        />
-        <CardName>{c.name}</CardName>
+        <Link
+          to={`/character/${c.id}?page=${page}${deferredSearch ? `&search=${deferredSearch}` : ''}`}
+        >
+          <CardImage
+            src={c.image}
+            alt={c.name}
+            onError={(e) => {
+              e.currentTarget.src = '/favicon.svg';
+            }}
+          />
+          <CardName>{c.name}</CardName>
+        </Link>
       </CardItem>
     ))}
   </CardsGrid>
@@ -101,43 +110,72 @@ const PaginationControls = ({
   </Pagination>
 );
 
-export const ListPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [search, setSearch] = useState(searchParams.get('search') ?? '');
-  const page = Number(searchParams.get('page')) || 1;
-
-  const { characters, totalCount, loading, error } = useCharacters(page, search);
-
-  const totalPages = Math.ceil(totalCount / LIMIT);
-
-  const handleSearchChange = (nextSearch: string) => {
-    setSearch(nextSearch);
-    const params: Record<string, string> = { page: '1' };
-    if (nextSearch) params.search = nextSearch;
-    setSearchParams(params, { replace: true });
-  };
-
-  const handlePageChange = (nextPage: number) => {
-    setSearchParams({ page: String(nextPage), search }, { replace: true });
-  };
-
+const ListStates = ({
+  loading,
+  error,
+  empty,
+  onReset,
+}: {
+  loading: boolean;
+  error: string | null;
+  empty: boolean;
+  onReset: () => void;
+}) => {
   if (loading) return <StateMessage>Загружаем покемонов…</StateMessage>;
-
   if (error) {
     return (
       <ErrorBox>
         <ErrorText>{error}</ErrorText>
-        <ResetButton onClick={() => handleSearchChange('')}>Сбросить поиск</ResetButton>
+        <ResetButton onClick={onReset}>Сбросить поиск</ResetButton>
       </ErrorBox>
     );
   }
+  if (empty) {
+    return <StateMessage>Ничего не найдено. Попробуйте другой запрос.</StateMessage>;
+  }
+  return null;
+};
+
+export const ListPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get('search') ?? '';
+  const deferredSearch = useDeferredValue(search);
+  const page = Number(searchParams.get('page')) || 1;
+
+  const { characters, totalCount, loading, error } = useCharacters(page, deferredSearch);
+  const totalPages = Math.ceil(totalCount / LIMIT);
+
+  const handleSearchChange = (nextSearch: string) => {
+    const params: Record<string, string> = { page: '1' };
+    if (nextSearch) params.search = nextSearch;
+    setSearchParams(params, { replace: true });
+  };
+  const handlePageChange = (nextPage: number) => {
+    const params: Record<string, string> = { page: String(nextPage) };
+    if (deferredSearch) params.search = deferredSearch;
+    setSearchParams(params, { replace: true });
+  };
 
   return (
     <Wrapper>
       <Title>Покé-каталог</Title>
       <SearchSection search={search} onSearchChange={handleSearchChange} />
-      <CharactersGrid characters={characters} />
-      <PaginationControls page={page} totalPages={totalPages} onPageChange={handlePageChange} />
+
+      <ListStates
+        loading={loading}
+        error={error}
+        empty={!loading && !error && characters.length === 0}
+        onReset={() => handleSearchChange('')}
+      />
+
+      {!loading && !error && characters.length > 0 && (
+        <>
+          <CharactersGrid characters={characters} page={page} deferredSearch={deferredSearch} />
+          <PaginationControls page={page} totalPages={totalPages} onPageChange={handlePageChange} />
+        </>
+      )}
+
+      <Outlet />
     </Wrapper>
   );
 };

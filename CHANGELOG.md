@@ -63,3 +63,35 @@
 - **Decision & justification:** src/api/characters.ts for API layer; useCharacters(page, search) custom hook for data fetching; Prev/Next + page numbers for pagination; debounced search with useDeferredValue/custom; PokéAPI (https://pokeapi.co/) for Pokémon data.
 - **Concepts explained:** URL schema with query params (?page=N&search=term); useSearchParams for reading/writing URL state; custom hook for data fetching with AbortController cleanup; pagination controls generating Links with updated search params.
 - **TODO:** Implement API types, fetch function, custom hook, ListPage with pagination and search.
+
+## 2026-12-18 — Feature 3 complete
+
+- **Did:** Implemented src/api/characters.ts (fetchCharactersByPage, fetchPokemonBySearch), src/hooks/useCharacters.ts (custom hook with AbortController cleanup and loading/error states, oxlint `set-state-in-effect` suppression), src/pages/ListPage/ListPage.tsx (search input, pagination with smart page numbers, cards grid, URL-synced state via useSearchParams). URL schema: ?page=N&search=term. Commit 124253b.
+- **Options considered:** Single vs split API functions (split chosen); useReducer vs useState+useEffect for loading (useState with oxlint suppression chosen); debounced search vs instant (instant chosen for simplicity).
+- **Decision & justification:** API functions split for testability and clarity; loading/error in hook to show UX states; pagination with ellipsis for large counts; search resets page to 1.
+- **Concepts explained:** useSearchParams for URL state, AbortController for race-condition prevention, custom hook separation of concerns, URL-driven pagination.
+- **TODO:** Feature 4 (master-detail via Outlet), Feature 5 (E2E scope), Feature 6 (E2E tests).
+
+## 2026-12-18 — Feature 4 choices
+
+- **Did:** Detail view rendered as separate overlay (not side-by-side grid); item links use query params `?details=${id}&page=${page}&search=${search}`; close control removes `details` param via navigate; separate hook `usePokemonDetail(id)`.
+- **Options considered:** A) Grid with Outlet side-by-side; B) separate overlay; C) sidebar. Item link as query param vs path param. Close via navigate with replace vs link removal.
+- **Decision & justification:** Option B (overlay) — simplest for this task; links update query params preserving page/search; close removes details param.
+- **Concepts explained:** Query param for detail selection; overlay rendering conditional on URL param; navigate for programmatic URL changes.
+- **TODO:** Implement usePokemonDetail(id), Detail overlay component, link wiring in ListPage cards, close control.
+
+## 2026-12-19 — Feature 4 refinement: Outlet + :id
+
+- **Did:** Refined the detail-view architecture: detail is a nested route `characters/:id` rendered via `<Outlet />` inside the list route. Visual presentation stays an overlay (fixed/absolute positioning), but the route carries a path param `:id` and renders through `Outlet`, matching the task wording ("route with a param", "rendered via Outlet"). URL schema becomes `/characters/:id?page=2&search=rick`.
+- **Options considered:** A) keep query-param `?details=` + conditional render (not via Outlet); B) nested route `characters/:id` via Outlet with overlay visuals; C) side-by-side grid via Outlet.
+- **Decision & justification:** B — keeps the simplest visual (overlay) while satisfying the task's architectural requirement (route param + Outlet) and preserving page/search in query.
+- **Concepts explained:** nested routes, `<Outlet />`, `useParams`, path params vs search params, programmatic navigation on close.
+- **TODO:** rework Routes, ListPage (render `<Outlet />`), DetailOverlay (use `useParams` instead of `searchParams.get('details')`), close control, wire card links.
+
+## 2026-12-19 — Detail overlay: extended info
+
+- **Did:** Extended `Character` with optional `types`, `height`, `weight`, `abilities`, `stats`, `baseExperience`; `fetchPokemonBySearch` maps these from PokeAPI detail; `DetailOverlay` shows type badges, height/weight (converted to m/kg), abilities, and stat bars.
+- **Options considered:** minimal (id/name/image) vs extended (types, height/weight, abilities, stats). Chosen extended — uses data already returned by the detail endpoint, improves UX.
+- **Decision & justification:** show extended info — the request already returns it, no extra fetch; type badges reuse `TypeBadge`; stats as bars are compact.
+- **Concepts explained:** PokeAPI units (decimeters/hectograms), optional fields in TS, mapping nested API response to flat `Character`.
+- **TODO:** add more type colors if needed; Feature 5 — search by substring.

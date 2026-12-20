@@ -20,7 +20,7 @@ export function AppRoutes() {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/react-ai-era">
       <AppRoutes />
     </BrowserRouter>
   );

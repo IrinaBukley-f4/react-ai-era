@@ -14,32 +14,15 @@
  */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { Layout } from './pages/Layout/Layout.tsx';
-import { ListPage } from './pages/ListPage/ListPage.tsx';
-import { AboutPage } from './pages/AboutPage/AboutPage.tsx';
-import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage.tsx';
 
 import './index.css';
-import { DetailOverlay } from './components/DetailOverlay/DetailOverlay.tsx';
+import { App } from './App';
 
 const rootElement = document.querySelector('#root');
-if (!rootElement) {
-  throw new Error('Root element #root was not found in index.html');
-}
+if (!rootElement) throw new Error('Root element #root was not found in index.html');
 
 createRoot(rootElement).render(
   <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route path="/" element={<ListPage />}>
-            <Route path="character/:id" element={<DetailOverlay />} />
-          </Route>
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <App />
   </StrictMode>,
 );

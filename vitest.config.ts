@@ -8,7 +8,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
-    exclude: ['node_modules', 'dist', 'e2e', '.kilo/**'],
+    exclude: ['node_modules/**', 'dist/**', 'e2e/**', '.kilo/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],

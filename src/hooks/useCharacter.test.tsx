@@ -113,11 +113,11 @@ describe('useCharacters', () => {
   });
 
   it('fetchPokemonDetail("0") → 404 Pokémon not found', async () => {
-    await expect(fetchPokemonDetail('0')).rejects.toThrow(/Pokémon not found/i);
+    await expect(fetchPokemonDetail('0')).rejects.toThrow(/Pokémon not found/iu);
   });
 
   it('fetchPokemonDetail("abc") → 404 Pokémon not found', async () => {
-    await expect(fetchPokemonDetail('abc')).rejects.toThrow(/Pokémon not found/i);
+    await expect(fetchPokemonDetail('abc')).rejects.toThrow(/Pokémon not found/iu);
   });
 
   it('fetchCharactersByPage: detail без sprites → image=""', async () => {

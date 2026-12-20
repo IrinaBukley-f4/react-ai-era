@@ -103,3 +103,10 @@
 - **Decision & justification:** B) routing + pagination only; B) MSW; BrowserRouter; src/**/*.test.tsx next to components.
 - **Concepts explained:** MSW intercepts fetch in jsdom; Vitest RTL testing patterns; BrowserRouter vs MemoryRouter trade-offs in jsdom.
 - **TODO:** write the test files (ListPage.test.tsx, maybe router tests); verify coverage thresholds (statements >=80%, branches >=50%, functions >=50%, lines >=80%).
+
+### E2E (Feature 9)
+
+- **Инструмент:** Playwright (уже настроен в `playwright.config.ts`, `testDir: './e2e'`, `webServer: pnpm build && pnpm preview --port 4173`).
+- **Стратегия селекторов:** accessibility-first — `getByRole`, `getByPlaceholder`, `getByText`; data-testid не вводим, чтобы не менять прод-разметку.
+- **Сценарии:** пагинация, поиск, открытие/закрытие detail overlay, 404.
+- **Почему:** Playwright уже в проекте и в CI; role-селекторы устойчивы к рефакторингу стилей (styled-components).

@@ -36,6 +36,22 @@ const OverlayShell = ({
     </Panel>
   </Overlay>
 );
+const StatsBlock = ({ stats }: { stats: Character['stats'] }) => {
+  if (!stats || stats.length === 0) return null;
+  return (
+    <StatsList>
+      {stats.map((s) => (
+        <StatRow key={s.name}>
+          <StatName>{s.name}</StatName>
+          <StatBarTrack>
+            <StatBarFill $value={s.value} />
+          </StatBarTrack>
+          <StatValue>{s.value}</StatValue>
+        </StatRow>
+      ))}
+    </StatsList>
+  );
+};
 
 const DetailContent = ({ detail }: { detail: Character }) => (
   <>
@@ -79,19 +95,7 @@ const DetailContent = ({ detail }: { detail: Character }) => (
       </InfoRow>
     )}
 
-    {detail.stats && detail.stats.length > 0 && (
-      <StatsList>
-        {detail.stats.map((s) => (
-          <StatRow key={s.name}>
-            <StatName>{s.name}</StatName>
-            <StatBarTrack>
-              <StatBarFill $value={s.value} />
-            </StatBarTrack>
-            <StatValue>{s.value}</StatValue>
-          </StatRow>
-        ))}
-      </StatsList>
-    )}
+    {detail.stats && detail.stats.length > 0 && <StatsBlock stats={detail.stats} />}
   </>
 );
 

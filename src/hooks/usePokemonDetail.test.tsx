@@ -24,7 +24,7 @@ describe('usePokemonDetail', () => {
 
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    expect(result.current.error).toMatch(/Pokémon not found/i);
+    expect(result.current.error).toMatch(/Pokémon not found/iu);
     expect(result.current.detail).toBeNull();
   });
 

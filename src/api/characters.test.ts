@@ -46,7 +46,7 @@ describe('pokemon API - details', () => {
   });
 
   it('fetchPokemonDetail("99999") → бросает Pokémon not found', async () => {
-    await expect(fetchPokemonDetail('99999')).rejects.toThrow(/Pokémon not found/i);
+    await expect(fetchPokemonDetail('99999')).rejects.toThrow(/Pokémon not found/iu);
   });
   it('fetchCharactersByPage: image = "" если sprites.front_default отсутствует', async () => {
     server.use(

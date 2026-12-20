@@ -5,6 +5,11 @@ const ALL_URL = 'https://pokeapi.co/api/v2/pokemon?limit=1000';
 
 let allNamesCache: { id: number; name: string; url: string }[] | null = null;
 
+// только для тестов: сбрасывает кэш между прогонами
+export function resetCache() {
+  allNamesCache = null;
+}
+
 async function getAllNames() {
   if (allNamesCache) return allNamesCache;
   const res = await fetch(ALL_URL);

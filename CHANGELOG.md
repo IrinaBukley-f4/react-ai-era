@@ -95,3 +95,11 @@
 - **Decision & justification:** show extended info — the request already returns it, no extra fetch; type badges reuse `TypeBadge`; stats as bars are compact.
 - **Concepts explained:** PokeAPI units (decimeters/hectograms), optional fields in TS, mapping nested API response to flat `Character`.
 - **TODO:** add more type colors if needed; Feature 5 — search by substring.
+
+## 2026-12-20 — Feature 8 unit tests choices
+
+- **Did:** Chose: tests only for routing and pagination; MSW for network mocking; src/**/*.test.tsx next to components; BrowserRouter in unit tests (accepted jsdom limitations).
+- **Options considered:** A) routing + pagination + detail view vs B) routing + pagination only; A) manual fetch mock vs B) MSW vs C) separate mock file; MemoryRouter vs BrowserRouter; src/**/*.test.tsx vs src/**tests**/.
+- **Decision & justification:** B) routing + pagination only; B) MSW; BrowserRouter; src/**/*.test.tsx next to components.
+- **Concepts explained:** MSW intercepts fetch in jsdom; Vitest RTL testing patterns; BrowserRouter vs MemoryRouter trade-offs in jsdom.
+- **TODO:** write the test files (ListPage.test.tsx, maybe router tests); verify coverage thresholds (statements >=80%, branches >=50%, functions >=50%, lines >=80%).

@@ -18,7 +18,7 @@ test('opens detail overlay and closes it', async ({ page }) => {
 });
 
 test('shows 404 page for unknown route', async ({ page }) => {
-  await page.goto('/this-page-does-not-exist');
+  await page.goto('/react-ai-era/this-page-does-not-exist');
 
   await expect(page.getByText('Такой страницы нет.')).toBeVisible();
 });

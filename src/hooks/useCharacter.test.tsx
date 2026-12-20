@@ -6,6 +6,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { fetchCharactersByPage, fetchPokemonDetail, resetCache } from '../api/characters';
 import { vi } from 'vitest';
 import * as api from '../api/characters';
+import * as charactersApi from '../api/characters';
 
 beforeEach(() => {
   resetCache();
@@ -131,5 +132,22 @@ describe('useCharacters', () => {
     const res = await fetchCharactersByPage(1);
 
     expect(res.results[0].image).toBe('');
+  });
+});
+
+describe('useCharacters', () => {
+  it('useCharacters: не-Error ошибка → "Unknown error"', async () => {
+    vi.spyOn(charactersApi, 'fetchCharactersByPage').mockRejectedValueOnce('boom');
+
+    const { result } = renderHook(() => useCharacters(1, ''));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.error).toBe('Unknown error');
+  });
+  it('useCharacters: не-Error ошибка → "Unknown error"', async () => {
+    vi.spyOn(charactersApi, 'fetchCharactersByPage').mockRejectedValueOnce('boom');
+
+    const { result } = renderHook(() => useCharacters(1, ''));
+    await waitFor(() => expect(result.current.loading).toBe(false));
   });
 });

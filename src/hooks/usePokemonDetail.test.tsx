@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { usePokemonDetail } from './usePokemonDetail';
+import * as charactersApi from '../api/characters';
+import { delay, http, HttpResponse } from 'msw';
+import { server } from '../test/setup';
 
 describe('usePokemonDetail', () => {
   it('успех: pikachu с types/height/weight/abilities/stats', async () => {
@@ -56,5 +59,39 @@ describe('usePokemonDetail', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.detail).toBeNull();
     expect(result.current.error).toBeNull();
+  });
+  it('usePokemonDetail: не-Error ошибка → "Unknown error"', async () => {
+    vi.spyOn(charactersApi, 'fetchPokemonDetail').mockRejectedValueOnce('boom');
+
+    const { result } = renderHook(() => usePokemonDetail('25'));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.error).toBe('Unknown error');
+  });
+  it('usePokemonDetail: не обновляет state после unmount (abort)', async () => {
+    server.use(
+      http.get('https://pokeapi.co/api/v2/pokemon/:id', async () => {
+        await delay(50);
+        return HttpResponse.json({ id: 25, name: 'pikachu', sprites: {} });
+      }),
+    );
+
+    const { unmount } = renderHook(() => usePokemonDetail('25'));
+    unmount();
+
+    await new Promise((r) => setTimeout(r, 80));
+  });
+  it('usePokemonDetail: не обновляет state после unmount (abort)', async () => {
+    server.use(
+      http.get('https://pokeapi.co/api/v2/pokemon/:id', async () => {
+        await delay(50);
+        return HttpResponse.json({ id: 25, name: 'pikachu', sprites: {} });
+      }),
+    );
+
+    const { unmount } = renderHook(() => usePokemonDetail('25'));
+    unmount();
+
+    await new Promise((r) => setTimeout(r, 80));
   });
 });

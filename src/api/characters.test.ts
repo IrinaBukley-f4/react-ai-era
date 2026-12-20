@@ -59,4 +59,23 @@ describe('pokemon API - details', () => {
 
     expect(res.results[0].image).toBe('');
   });
+  it('fetchPokemonDetail: detail без types/abilities/stats/sprites', async () => {
+    server.use(
+      http.get('https://pokeapi.co/api/v2/pokemon/:id', () =>
+        HttpResponse.json({
+          id: 1,
+          name: 'bulbasaur',
+          sprites: {},
+        }),
+      ),
+    );
+
+    const res = await fetchPokemonDetail('1');
+
+    expect(res.image).toBe('');
+    expect(res.types).toEqual([]);
+    expect(res.abilities).toEqual([]);
+    expect(res.stats).toEqual([]);
+    expect(res.baseExperience).toBeUndefined();
+  });
 });

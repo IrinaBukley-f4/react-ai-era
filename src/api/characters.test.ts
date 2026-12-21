@@ -79,3 +79,13 @@ describe('pokemon API - details', () => {
     expect(res.baseExperience).toBeUndefined();
   });
 });
+
+describe('pokemon API - details', () => {
+  it('fetchPokemonDetail("0") → 404', async () => {
+    await expect(fetchPokemonDetail('0')).rejects.toThrow(/Pokémon not found/iu);
+  });
+
+  it('fetchPokemonDetail("abc") → 404', async () => {
+    await expect(fetchPokemonDetail('abc')).rejects.toThrow(/Pokémon not found/iu);
+  });
+});

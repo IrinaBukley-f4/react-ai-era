@@ -19,8 +19,7 @@ import react from '@vitejs/plugin-react';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  appType: 'spa',
-  base: '/react-ai-era/',
+  base: '/router/',
   test: {
     globals: true,
     environment: 'jsdom',

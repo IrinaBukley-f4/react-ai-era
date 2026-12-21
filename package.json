@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
     "preview": "vite preview",
+    "predeploy": "pnpm run build",
+    "deploy": "gh-pages -d dist",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt --check .",
@@ -22,8 +24,11 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@types/styled-components": "^5.1.36",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "react-router-dom": "7.18.8",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -34,10 +39,13 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
     "@vitest/coverage-v8": "^5.0.0",
+    "gh-pages": "^6.3.0",
     "husky": "^9.1.7",
     "jsdom": "^30.0.1",
+    "msw": "^3.0.12",
     "oxfmt": "^0.67.0",
     "oxlint": "^1.82.0",
+    "serve": "^14.2.8",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.0.0"

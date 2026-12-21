@@ -28,10 +28,10 @@ describe('ListPage', () => {
     await userEvent.clear(input);
     await waitFor(() => expect(screen.getByText(/bulbasaur/iu)).toBeInTheDocument());
 
-    await userEvent.click(screen.getByRole('button', { name: /вперёд/i }));
+    await userEvent.click(screen.getByRole('button', { name: /вперёд/iu }));
     await waitFor(() => expect(screen.getByText(/pokemon-13/iu)).toBeInTheDocument());
 
-    await userEvent.click(screen.getByRole('button', { name: /назад/i }));
+    await userEvent.click(screen.getByRole('button', { name: /назад/iu }));
     await waitFor(() => expect(screen.getByText(/bulbasaur/iu)).toBeInTheDocument());
   });
 });

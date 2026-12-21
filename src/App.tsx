@@ -11,9 +11,9 @@ export function AppRoutes() {
       <Route path="/" element={<Layout />}>
         <Route path="/" element={<ListPage />} />
         <Route path="/character/:id" element={<DetailOverlay />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

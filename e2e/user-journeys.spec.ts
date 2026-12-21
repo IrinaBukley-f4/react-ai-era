@@ -1,4 +1,4 @@
-import test, { expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 test('opens detail overlay and closes it', async ({ page }) => {
   await page.goto('/');
@@ -18,7 +18,13 @@ test('opens detail overlay and closes it', async ({ page }) => {
 });
 
 test('shows 404 page for unknown route', async ({ page }) => {
-  await page.goto('/react-ai-era/this-page-does-not-exist');
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /bulbasaur/iu })).toBeVisible();
+
+  await page.evaluate(() => {
+    window.history.pushState({}, '', '/react-ai-era/unknown-route');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
 
   await expect(page.getByText('Такой страницы нет.')).toBeVisible();
 });

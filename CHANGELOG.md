@@ -110,3 +110,32 @@
 - **Стратегия селекторов:** accessibility-first — `getByRole`, `getByPlaceholder`, `getByText`; data-testid не вводим, чтобы не менять прод-разметку.
 - **Сценарии:** пагинация, поиск, открытие/закрытие detail overlay, 404.
 - **Почему:** Playwright уже в проекте и в CI; role-селекторы устойчивы к рефакторингу стилей (styled-components).
+
+### 2026-12-21 — Unit & E2E tests, coverage, deploy
+
+- **Unit tests (Vitest)**
+  - `src/api/characters.test.ts`: pagination (offset 12, count 1000), search (`pika` → pikachu, `zzz` → []), detail (types/height/weight/abilities/stats), 404 (`99999`, `0`, `abc`), detail without sprites → `image: ''`.
+  - `src/hooks/useCharacter.test.tsx`: loading/success/error/empty-search, rerender on page/search change, non-Error → `"Unknown error"`, abort on unmount.
+  - `src/hooks/usePokemonDetail.test.tsx`: success, 404, `id=null`/`''`, rerender on id change, non-Error → `"Unknown error"`, abort.
+  - UI components: `DetailOverlay` (data, close button, image error fallback), `ListPage` (search, pagination, card click), `AboutPage`, `NotFoundPage`, `App` (heading via `MemoryRouter`).
+  - MSW handlers in `src/test/handlers.ts`, `setupServer` in `src/test/setup.ts`; `resetCache()` exported from `characters.ts` to isolate `allNamesCache` between tests.
+
+- **Coverage**
+  - `vitest.config.ts` thresholds: statements 80, branches 50, functions 50, lines 80 (per TASK.md).
+  - Achieved: statements 93.54%, branches 81.06%, functions 89.23%, lines 94.98%.
+
+- **E2E (Playwright)**
+  - `e2e/catalog.spec.ts`: catalog loads, pagination (next/back).
+  - `e2e/user-journeys.spec.ts`: search (`pika` → pikachu), detail overlay open/close, 404 route.
+  - Runs against production build (`pnpm build && pnpm preview --port 4173`), headless Chromium.
+  - Playwright browsers installed via `pnpm exec playwright install chromium`; in CI — `--with-deps`.
+
+- **Deploy (GitHub Pages)**
+  - `vite.config.ts`: `base: '/react-ai-era/'`; `BrowserRouter` uses `basename` (if applied) so routes match the sub-path.
+  - Workflow `.github/workflows/deploy.yml` publishes `dist` via GitHub Pages Actions; SPA fallback via `404.html` copy or preview fallback.
+  - Deployed at https://irinabukley-f4.github.io/react-ai-era/.
+
+- **Decisions**
+  - Selectors in E2E are accessibility-first (`getByRole`, `getByPlaceholder`); no `data-testid` added to prod markup.
+  - UI components are covered by Vitest unit tests (not excluded from coverage) to meet the 80% statements bar without changing `vitest.config.ts`.
+  - `resetCache()` is a test-only export; no runtime behavior change.

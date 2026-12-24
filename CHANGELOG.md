@@ -1,1 +1,41 @@
-# Decision log — Mini-shop (Task 3)
+# Decision log
+
+## 2026-12-23 — Decision Point 1: State management library
+
+- **Did:** Chose the state management library for Task 3 (Mini-shop: product list, cart, light/dark theme).
+- **Options considered:** Redux Toolkit (RTK) vs Zustand. Criteria: learning curve, bundle size, ecosystem (RTK Query for Task 4 vs TanStack Query), TypeScript integration, project needs for a mini-shop. Reading: redux-toolkit.js.org (createSlice, configureStore), zustand.pmnds.dev (create, selectors).
+- **Decision & justification:** Redux Toolkit (RTK) — chosen to understand how state management works under the hood.
+- **Concepts explained:** Comparison of RTK and Zustand; how state libraries differ in approach (Redux patterns vs minimal API); connection to Task 4 (RTK → RTK Query, Zustand → TanStack Query).
+- **TODO:** Set up Redux store with slices for products, cart, and theme; connect CatalogPage and CartPage; implement theme toggle (light/dark).
+
+## 2026-12-23 — Decision Point 2: Store shape and slices
+
+- **Did:** Chose the store structure for Task 3.
+- **Options considered:** Multiple slices (separate for products, cart, theme) vs single store vs store without mandatory slices. Criteria: domain boundaries, testability, future extensibility (orders), RTK Query integration. Reading: redux-toolkit.js.org (Slices, configureStore).
+- **Decision & justification:** Multiple slices — separate slice for products, separate slice for cart, separate slice for theme. Keeps domains isolated, easier to test, and scales if new domains are added later.
+- **Concepts explained:** How to structure slices per domain; each slice owns its reducer and actions; combineSlices via configureStore automatically.
+- **TODO:** Create products slice (items, loading, error), create cart slice (items, add/remove/update quantity), create theme slice (light/dark mode), combine slices into store with configureStore.
+
+## 2026-12-23 — Decision Point 3: Context vs store for theme
+
+- **Did:** Chose where to hold the light/dark theme state for Task 3.
+- **Options considered:** Theme in Redux store (theme slice alongside products/cart) vs React Context (separate ThemeContext, theme out of store). Criteria: nature of the state (global UI flag), number of consumers, consistency vs separation of UI vs domain state, performance (theme changes affect whole app styles). Reading: redux-toolkit.js.org (creating a store, combining slices), react.dev/reference/react/createContext.
+- **Decision & justification:** Theme via React Context — separate ThemeContext; theme stays out of the store to separate UI theme logic from domain state.
+- **Concepts explained:** When to keep state in Redux vs Context; how Context provider pattern works; separation of concerns between UI state and domain data.
+- **TODO:** Create ThemeContext with provider (light/dark toggle), wrap app/subtree, connect CatalogPage and CartPage to read theme; connect products and cart slices to store.
+
+## 2026-12-23 — Decision Point 4: E2E scope & structure
+
+- **Did:** Chose E2E scope and structure for Task 3 Playwright tests.
+- **Options considered:** Single spec file vs multiple spec files per feature vs page-object helper with inline selectors. Criteria: coverage of user journeys (browse products, add to cart, view cart, toggle theme), readability/maintainability, selector robustness, user-visible behavior vs implementation details. Reading: playwright.dev (best practices, locators, Page Object Model).
+- **Decision & justification:** Multiple spec files per feature — separate files per feature (catalog, cart, theme). Keeps tests focused per domain and easier to maintain.
+- **Concepts explained:** E2E tests cover user journeys, not implementation details; how Playwright spec files map to features; selector stability.
+- **TODO:** Create e2e/catalog.spec.ts, e2e/cart.spec.ts, e2e/theme.spec.ts covering user journeys; use user-visible behavior selectors.
+
+## 2026-12-23 — Remove empty *.style.ts files
+
+- **Did:** Removed empty *.style.ts files that oxlint flagged via no-empty-file rule.
+- **Options considered:** Placeholder comments vs export {} vs delete files. Criteria: oxlint cleanliness (no-empty-file vs require-module-specifiers), keeping structure for future styles vs clean project. Reading: oxlint unicorn/no-empty-file rule docs.
+- **Decision & justification:** Removed the empty *.style.ts files — placeholder comments alone do not satisfy oxlint's no-empty-file rule, and export {} triggers a different warning (require-module-specifiers).
+- **Concepts explained:** oxlint treats comment-only files as empty; export {} is flagged by require-module-specifiers; deleting truly empty files is the clean path.
+- **TODO:** Re-create *.style.ts files when actual styles are added.

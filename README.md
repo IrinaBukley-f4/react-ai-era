@@ -1,39 +1,75 @@
-# RS React — Task 3 starter (State Management + Context)
+# RS React — course starters (AI era)
 
-A pre-configured starter for **Task 3** of the RS School React course (AI era). You build a small
-**Mini-shop** — a product list, a cart with quantities and totals, and a light/dark theme switch — with a
-**global store** (Redux Toolkit or Zustand), **React Context** for the theme, unit tests, and
-**end-to-end tests** (Playwright) — **with an AI assistant coaching you**, not writing it for you.
+Starter projects for the [RS School React course](https://github.com/rolling-scopes-school/tasks/tree/master/react).
+**Each course module has its own branch** with a ready-to-run project, the task spec and theory in `docs/`,
+and an AI coaching harness: you build the app **with an AI assistant coaching you**, not writing it for you.
 
-- 📋 **What to build:** [`docs/TASK.md`](./docs/TASK.md) — full requirements, feature/points breakdown, penalties.
-- 📚 **What to read:** [`docs/`](./docs/) — the task spec plus curated theory ([`docs/state-management.md`](./docs/state-management.md), [`docs/context-api.md`](./docs/context-api.md), [`docs/router.md`](./docs/router.md))
-  and an index ([`docs/README.md`](./docs/README.md)) mapping each decision to its reading.
-- 🤖 **How the AI must help you:** [`AGENTS.md`](./AGENTS.md) — the coaching contract (canonical source:
-  `CLAUDE.md`).
-- 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
+> **`main` is the task-less template** the module branches are generated from. There is nothing to build on
+> `main` — pick a module branch below.
+
+## Module branches
+
+| Branch                  | Task                                            |
+| ----------------------- | ----------------------------------------------- |
+| `functional-components` | Task 1 — Functional Components, State & Testing |
+| `routing`               | Task 2 — Routing, SPA                           |
+| `state-management`      | Task 3 — State Management + Context             |
+| `queries`               | Task 4 — Data Queries                           |
+| `advanced-hooks`        | Task 5 — Advanced Hooks & Patterns              |
+| `forms`                 | Task 6 — Forms                                  |
+| `performance`           | Task 7 — Performance Optimization               |
+| `nextjs-ssr-ssg`        | Task 8 — Next.js SSR / SSG                      |
+
+On every module branch:
+
+- 📋 **What to build:** `docs/TASK.md` — requirements, feature/points breakdown, penalties.
+- 📚 **What to read:** `docs/` — curated theory per topic and an index (`docs/README.md`) mapping each
+  decision to its reading.
+- 🤖 **How the AI must help you:** `AGENTS.md` — the coaching contract (canonical source: `CLAUDE.md`).
+- 📝 **Your decision log:** `CHANGELOG.md` — **mandatory** (missing = -90 points).
 
 ## How to use this repo
 
-1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →
-   Create a new repository**, and tick **Include all branches** — otherwise you only get `main`.
-2. **Clone your repository**, then create your working branch **from this module's branch**:
+1. **Create your own repository from this template:** on GitHub, click **Use this template → Create a new
+   repository**, and tick **Include all branches** — otherwise you only get `main` and none of the module
+   branches.
+2. **Clone your repository** and install the prerequisites below.
+3. **For each module**, create your working branch **from that module's branch**:
 
    ```sh
-   git switch state-management
-   git switch -c state-management_your-github-account
+   git switch functional-components
+   git switch -c functional-components_your-github-account
    pnpm install
    ```
 
-3. Work on your branch, commit, and push it to **your** repository.
-4. **Open a pull request from your branch into `state-management`** in your repository. That PR is what gets
-   reviewed.
+4. Work on your branch, commit, and push it to **your** repository.
+5. **Open a pull request from your branch into the module branch** (e.g.
+   `functional-components_your-github-account` → `functional-components`) in your repository. That PR is
+   what gets reviewed. Its description is pre-filled from `.github/pull_request_template.md`: fill it in and
+   copy your task's score items from `docs/TASK.md` into it.
 
 ### Branch rules
 
-- Working branches are named **`{module_name}_{github_account}`** — here
-  `state-management_your-github-account`, created from `state-management`.
-- **Pull requests go into the module branch (`state-management`) only — never into `main`.**
+- Working branches are named **`{module_name}_{github_account}`**, where `{module_name}` is the module
+  branch you started from — e.g. `functional-components_my-shiny-github-acc` → `functional-components`.
+- **Pull requests go into the module branch only — never into `main`.**
 - Don't merge one module's work into another module's branch; each module starts from its own branch.
+
+### Deploy a static module to GitHub Pages
+
+1. In your repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push your module's working branch. After **CI** succeeds for the push, **Deploy course modules to Pages** publishes the build.
+3. Open the deployment link in the workflow run and use it in your pull request. On a standard project site, the link is
+   `https://<github-account>.github.io/<repository>/<module>/`.
+
+The workflow lives on the default branch and saves each module's latest successful build on the generated
+`pages-builds` branch. Deploying a new module keeps earlier module links live.
+
+For Routing, configure your router for the module's public base path and test a direct visit and reload on a
+nested URL. The workflow serves the routing app through the Pages `404.html` fallback, so these responses
+carry an HTTP 404 status even when the app renders the route.
+
+Deploy the Next.js SSR/SSG module to a host that supports request-time Next.js rendering.
 
 ## Prerequisites
 
@@ -129,9 +165,9 @@ them but never triggers them by itself.
 | `/log-decision`       | Drafts the `CHANGELOG.md` entry from **your** words                            |
 
 **Topic skills** (`/hooks-review`, `/routing-review`, `/state-review`, `/query-review`, `/a11y-review`,
-`/composition-review`, `/forms-review`, `/perf-review`, `/rsc-review`, `/e2e-review`) are switched on per task
-in `.claude/settings.json` → `skillOverrides`. Turn on others for yourself in the git-ignored
-`.claude/settings.local.json`:
+`/composition-review`, `/forms-review`, `/rsc-review`, `/e2e-review`, …) ship on the module branches whose
+task needs them (none on `main`) and are switched on in `.claude/settings.json` → `skillOverrides`. If a
+branch ships one that is off, turn it on for yourself in the git-ignored `.claude/settings.local.json`:
 
 ```json
 { "skillOverrides": { "a11y-review": "on" } }
@@ -155,3 +191,30 @@ headless, and configured with `--codegen none`.
 > It will **not write your E2E tests** — those are graded work. Playwright's test agents
 > (`npx playwright init-agents`: planner / generator / healer) are not allowed here, and the harness check
 > fails if their files appear.
+
+## Creating a module branch from `main` (course authors)
+
+1. Branch off `main`: `git switch main && git switch -c <module>` — the branch name is the module name
+   (students' branches are `<module>_<github-account>`). Add the branch to the table at the top of this
+   README on `main`.
+2. `package.json`: set `name` (`rs-react-<module>`) and `aiCoaching.task` (e.g. `"Task 3"`) — the mirror
+   headers read this label.
+3. `docs/TASK.md`: paste the task spec from
+   [`react/modules/tasks/`](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/tasks).
+   Make every relative link absolute (theory modules →
+   `https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/<topic>`), and replace the
+   _"Fresh repository; dedicated branch; first commit only `README.md`"_ requirement with this repo's
+   workflow (branch `<module>_<github-account>` from `<module>`, PR into `<module>`, never `main`). Add one
+   theory file per topic (copied from
+   [`react/modules/<topic>/README.md`](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules))
+   and fill the decision → reading table in `docs/README.md`.
+4. `CLAUDE.md`: set the H1, §1 context (the app being built), and §4 task-specific decision points
+   (options + criteria + reading — never a recommended pick). Then run `pnpm instructions:sync`.
+5. `scripts/verify-harness.mjs`: add the theory file(s) to `docsFiles`.
+6. Topic skills: add the task's topic skills to `.claude/skills/` (keep the `COACH-SKILL` preamble and
+   `disable-model-invocation: true`), switch them on in `.claude/settings.json` → `skillOverrides`, and run
+   `pnpm instructions:sync` to mirror them into `.agents/skills/`.
+7. **Tasks without E2E (1, 7):** remove `@playwright/test`, `playwright.config.ts`, `e2e/`, the `e2e*` scripts,
+   the CI browser/E2E steps, and `playwright.config.ts` from `sentinelFiles`.
+8. Rename the placeholder heading (`index.html` title, `src/App.tsx`, both smoke tests), set the
+   `CHANGELOG.md` title, then run `pnpm install && pnpm verify:harness && pnpm lint && pnpm format && pnpm test`.

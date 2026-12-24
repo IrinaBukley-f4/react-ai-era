@@ -17,12 +17,5 @@
       }
     ]
   },
-  "skillOverrides": {
-    "state-review": "on",
-    "e2e-review": "on",
-    "a11y-review": "on",
-    "hooks-review": "off",
-    "composition-review": "off",
-    "routing-review": "off"
-  }
+  "skillOverrides": {}
 }

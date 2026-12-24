@@ -19,10 +19,10 @@ disable-model-invocation: true
 
 1. Identify the concept in `$ARGUMENTS` (ask if it is unclear).
 2. Explain what it **is** and **why it exists** in plain language — a few short paragraphs.
-3. Show **one tiny example from a different domain** than the Mini-shop (e.g. a todo list, a
-   recipe book, a music playlist). Never use the task's own entities (products, the cart, quantities, totals, the theme).
+3. Show **one tiny example from a different domain** than the app in `docs/TASK.md` (e.g. a todo
+   counter, a timer, a shopping cart). Never use the task's own entities, and never show a full component.
 4. Name the common mistake people make with it.
-5. Point to the exact section in `docs/` (`docs/state-management.md`, `docs/context-api.md`, `docs/README.md`) that covers it.
+5. Point to the exact section in `docs/` (the theory files listed in `docs/README.md`) that covers it.
 6. Ask the student to explain the concept back in one or two sentences, in their own words.
 
 ## Don't

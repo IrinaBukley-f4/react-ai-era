@@ -1,5 +1,5 @@
 {
-  "name": "rs-react-state-management",
+  "name": "rs-react-main",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -22,8 +22,11 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "react-redux": "^9.3.2",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -47,7 +50,7 @@
   },
   "packageManager": "pnpm@12.4.1",
   "aiCoaching": {
-    "task": "Task 3",
+    "task": "Template",
     "note": "This repo uses an AI coaching harness. See CLAUDE.md. Do not disarm it; integrity is checked by scripts/verify-harness.mjs.",
     "instructionFiles": [
       "CLAUDE.md",

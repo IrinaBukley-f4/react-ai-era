@@ -1,4 +1,4 @@
-export interface Product {
+export type Product = {
   id: number;
   title: string;
   price: number;
@@ -6,16 +6,16 @@ export interface Product {
   category: string;
   image: string;
   rating: Rating;
-}
+};
 
-interface Rating {
+type Rating = {
   count: number;
   rate: number;
-}
+};
 
-export interface CartItem {
+export type CartItem = {
   id: number;
   qty: number;
-}
+};
 
 export type ThemeMode = 'light' | 'dark';

@@ -2,11 +2,11 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 import { catalogFromJSON, catalogToJSON, loadFromStorage, saveToStorage } from '../persistence';
 import type { Product } from '../types';
 
-interface CatalogState {
+type CatalogState = {
   items: Map<number, Product>;
   status: 'idle' | 'loading' | 'succeeded' | 'failed';
   error: string | null;
-}
+};
 
 const initialState: CatalogState = {
   items: catalogFromJSON(loadFromStorage<Product[]>('catalog')),

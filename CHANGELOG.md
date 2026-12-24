@@ -47,3 +47,11 @@
 - **Decision & justification:** Implemented cart actions per DP2 plan (items, add/remove/update quantity) with localStorage persistence inside reducers; switched interfaces to type aliases for consistency.
 - **Concepts explained:** RTK createSlice reducers (mutating state via Immer); side effects in reducers (localStorage sync after each cart change).
 - **TODO:** Add favourites actions (toggle favourite); connect store to components (Provider in main.tsx, useSelector/useDispatch in pages); implement ThemeContext (light/dark).
+
+## 2026-12-24 — Favourites actions + Redux Provider connection
+
+- **Did:** Added `toggleFavorite` reducer to favourites slice with localStorage persistence via `favoritesToJSON`/`saveToStorage`; connected Redux `<Provider store={store}>` in `App.tsx` wrapping `<RouterProvider router={router} />`; created `src/store/hooks.ts` with typed `useAppDispatch`/`useAppSelector` hooks.
+- **Options considered:** Reducer-internal persistence vs `store.subscribe` middleware for localStorage sync; Provider placement in App vs main.tsx. Criteria: consistency with cart slice (reducer-internal), simplicity, RTK conventions.
+- **Decision & justification:** Implemented favourites toggle action per DP2 plan with persistence inside reducers (matching cart approach); connected Provider in App.tsx to wrap the whole router; added typed hooks for type-safe dispatch/selector usage.
+- **Concepts explained:** Redux Provider pattern makes store available to all components via Context; typed hooks prevent repetition of `RootState`/`AppDispatch` generics; `serializableCheck` ignored paths allow Map/Set state without Redux warnings.
+- **TODO:** Implement ThemeContext (light/dark) per DP3; write E2E tests (catalog, cart, theme spec files) per DP4; connect store to CatalogPage/CartPage with useSelector/useDispatch.

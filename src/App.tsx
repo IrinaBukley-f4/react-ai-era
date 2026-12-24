@@ -12,6 +12,8 @@ import { Layout } from './pages/Layout/Layout';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
 import { CartPage } from './pages/CartPage/CartPage';
 import { CatalogPage } from './pages/CatalogPage/CatalogPage';
+import { Provider } from 'react-redux';
+import { store } from './store';
 
 const router = createBrowserRouter([
   {
@@ -37,5 +39,9 @@ const router = createBrowserRouter([
 ]);
 
 export function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <Provider store={store}>
+      <RouterProvider router={router} />;
+    </Provider>
+  );
 }

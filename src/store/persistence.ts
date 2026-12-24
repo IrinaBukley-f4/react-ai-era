@@ -43,7 +43,7 @@ export const cartFromJSON = (list: CartItem[] | null): Map<number, CartItem> => 
 
 // favourites
 
-export const favouritesToJSON = (set: Set<number>): number[] => {
+export const favoritesToJSON = (set: Set<number>): number[] => {
   return Array.from(set);
 };
 

@@ -39,3 +39,11 @@
 - **Decision & justification:** Removed the empty *.style.ts files — placeholder comments alone do not satisfy oxlint's no-empty-file rule, and export {} triggers a different warning (require-module-specifiers).
 - **Concepts explained:** oxlint treats comment-only files as empty; export {} is flagged by require-module-specifiers; deleting truly empty files is the clean path.
 - **TODO:** Re-create *.style.ts files when actual styles are added.
+
+## 2026-12-23 — Cart actions and type aliases
+
+- **Did:** Implemented cart slice reducers (addToCart, removeFromCart, incrementQty, decrementQty, clearCart) with localStorage persistence via cartToJSON/saveToStorage; switched Product/CartItem/CatalogState/Rating to type aliases.
+- **Options considered:** Interface vs type alias for state/type definitions; reducers vs separate persistence middleware. Criteria: consistency, simplicity, RTK conventions.
+- **Decision & justification:** Implemented cart actions per DP2 plan (items, add/remove/update quantity) with localStorage persistence inside reducers; switched interfaces to type aliases for consistency.
+- **Concepts explained:** RTK createSlice reducers (mutating state via Immer); side effects in reducers (localStorage sync after each cart change).
+- **TODO:** Add favourites actions (toggle favourite); connect store to components (Provider in main.tsx, useSelector/useDispatch in pages); implement ThemeContext (light/dark).

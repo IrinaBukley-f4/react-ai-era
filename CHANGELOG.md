@@ -87,3 +87,11 @@
 - **Decision & justification:** Cart, catalog, and favorites are domain state — they carry business rules (quantity, totals, favorites), selectors, and persistence, and are used across Catalog/Cart/Favorites/Header, so they belong in Redux Toolkit. Theme (light/dark) is pure UI state: no business logic and no derived selectors, used only in ThemeProvider and the Header toggle, so it lives in ThemeContext. This keeps the store clean of presentation concerns and simplifies changing the theme without touching Redux.
 - **Concepts explained:** Domain state (business rules, selectors, persistence) belongs in the store; pure UI state (no derived selectors, single consumer) belongs in Context; separation keeps the store focused on data and UI state focused on presentation.
 - **TODO:** Write E2E tests (catalog, cart, favorites, theme spec files) per DP4.
+
+## 2026-12-26 — Unit/component tests (Vitest + RTL)
+
+- **Did:** Added 12 test files / 52 tests: store slices (cartSlice, catalogSlice, favoritesSlice), persistence, selectors, pages (CatalogPage, CartPage, FavoritesPage, NotFoundPage), Header, ThemeContext, App; test utilities (renderWithProviders + makeTestStore wrapping Redux Provider and styled-components ThemeProvider, setup.ts with enableMapSet/jest-dom/localStorage.clear); switched vitest setupFiles to src/test/setup.ts; made Product.rating optional; updated App.test.tsx to assert "О магазине". Fixed `no-explicit-any` by typing state as RootState instead of `any`.
+- **Options considered:** vitest setupFiles path (vitest.setup.ts vs src/test/setup.ts); store instance per test (real store vs custom test store); `any` vs typed RootState in selectors tests. Criteria: reusable provider wrapper, type safety, clean per-test isolation.
+- **Decision & justification:** Vitest + RTL unit/component tests covering slices, selectors, pages, Header, ThemeContext, App; renderWithProviders wraps Redux Provider + ThemeProvider; state typed as RootState in selectors tests.
+- **Concepts explained:** enableMapSet() needed for Immer Map/Set handling in tests; makeTestStore with preloadedState for isolated reducer state; localStorage.clear() in afterEach to avoid test coupling.
+- **TODO:** Write E2E tests (catalog, cart, favorites, theme spec files) per DP4.

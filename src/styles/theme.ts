@@ -10,6 +10,11 @@ export const lightTheme = {
     accent: '#C26D4F',
     accentHover: '#A85A3E',
   },
+  radius: {
+    sm: '6px',
+    md: '10px',
+    lg: '16px',
+  },
 };
 
 export const darkTheme = {
@@ -21,6 +26,11 @@ export const darkTheme = {
     border: '#374151',
     accent: '#E08B6B',
     accentHover: '#C26D4F',
+  },
+  radius: {
+    sm: '6px',
+    md: '10px',
+    lg: '16px',
   },
 };
 

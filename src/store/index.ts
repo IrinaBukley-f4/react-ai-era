@@ -1,13 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit';
 import catalogReducer from './slices/catalogSlice';
 import cartReducer from './slices/cartSlice';
-import favoritesReducer from './slices/favouritesSlice';
+import favoritesReducer from './slices/favoritesSlice';
 
 export const store = configureStore({
   reducer: {
     catalog: catalogReducer,
     cart: cartReducer,
-    favourites: favoritesReducer,
+    favorites: favoritesReducer,
   },
   middleware: (getDefault) =>
     getDefault({

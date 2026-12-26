@@ -41,6 +41,7 @@ export const CatalogPage = () => {
 
   return (
     <section>
+      <h1 style={{ padding: '16px 24px 0', maxWidth: 1200, margin: '0 auto' }}>Каталог</h1>
       <div style={{ padding: '16px 24px 0', maxWidth: 1200, margin: '0 auto' }}>
         <label>
           Категория:{' '}

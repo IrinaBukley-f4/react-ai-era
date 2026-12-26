@@ -54,16 +54,6 @@ describe('selectors', () => {
     expect(favs[0].id).toBe(2);
   });
   it('selectCartItems skips items missing from catalog', () => {
-    const state: RootState = {
-      catalog: { items: new Map([[1, p1]]) } as RootState['catalog'],
-      cart: {
-        items: new Map([
-          [1, { id: 1, qty: 1 }],
-          [99, { id: 99, qty: 1 }],
-        ]),
-      } as RootState['cart'],
-      favorites: { ids: new Set() } as RootState['favorites'],
-    };
     const items = selectCartItems(state);
     expect(items).toHaveLength(1);
     expect(items[0].product.id).toBe(1);

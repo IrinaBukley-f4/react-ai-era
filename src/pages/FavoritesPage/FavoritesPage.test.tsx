@@ -51,7 +51,7 @@ describe('FavoritesPage', () => {
 
   it('shows empty state', () => {
     renderPage(storeWith([]));
-    expect(screen.getByText(/Пока здесь ничего нет/i)).toBeInTheDocument();
+    expect(screen.getByText(/Пока здесь ничего нет/iu)).toBeInTheDocument();
   });
 
   it('renders favorite products', () => {

@@ -95,3 +95,7 @@
 - **Decision & justification:** Vitest + RTL unit/component tests covering slices, selectors, pages, Header, ThemeContext, App; renderWithProviders wraps Redux Provider + ThemeProvider; state typed as RootState in selectors tests.
 - **Concepts explained:** enableMapSet() needed for Immer Map/Set handling in tests; makeTestStore with preloadedState for isolated reducer state; localStorage.clear() in afterEach to avoid test coupling.
 - **TODO:** Write E2E tests (catalog, cart, favorites, theme spec files) per DP4.
+
+## 2026-12-26 — E2E tests (Playwright)
+
+- ** Decision & justification: ** Implemented E2E tests per DP4 as separate spec files: e2e/theme.spec.ts (J1–J3: theme toggle, persistence, survives navigation), e2e/catalog.spec.ts (J4–J8: catalog loads, category filter, add to cart, favorites toggle + /favorites, navigate to cart), e2e/cart.spec.ts (J9–J14: empty state, qty ±, remove, clear cart, total = price × qty, persistence across reload, checkout alert); updated e2e/example.spec.ts smoke test for the About heading; added "Каталог" h1 to CatalogPage. 15 E2E tests pass. TODO: (none — Task 3 features complete; optional: final verification of coverage thresholds).

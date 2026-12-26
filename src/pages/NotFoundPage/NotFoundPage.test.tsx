@@ -12,8 +12,8 @@ describe('NotFoundPage', () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
-    expect(screen.getByText(/Страница не найдена/i)).toBeInTheDocument();
-    const link = screen.getByRole('link', { name: /Перейти в каталог/i });
+    expect(screen.getByText(/Страница не найдена/iu)).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /Перейти в каталог/iu });
     expect(link).toHaveAttribute('href', '/catalog');
   });
 });

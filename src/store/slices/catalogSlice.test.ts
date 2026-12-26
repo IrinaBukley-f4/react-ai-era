@@ -42,12 +42,12 @@ describe('catalogSlice thunk', () => {
   it('fulfills with products', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => ({
+      vi.fn(() => ({
         ok: true,
-        json: async () => [product],
+        json: () => [product],
       })),
     );
-    const result = await fetchCatalog()(vi.fn(), () => ({}), undefined);
+    const result = await fetchCatalog()(vi.fn(), () => ({}), null);
     expect(result.type).toBe('catalog/fetch/fulfilled');
     expect(result.payload).toEqual([product]);
     vi.unstubAllGlobals();
@@ -56,21 +56,21 @@ describe('catalogSlice thunk', () => {
   it('rejects when response is not ok', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => ({ ok: false })),
+      vi.fn(() => ({ ok: false })),
     );
-    const result = await fetchCatalog()(vi.fn(), () => ({}), undefined);
+    const result = await fetchCatalog()(vi.fn(), () => ({}), null);
     expect(result.type).toBe('catalog/fetch/rejected');
     vi.unstubAllGlobals();
   });
 
   it('rejects on network error', async () => {
-    vi.stubGlobal(
+    await vi.stubGlobal(
       'fetch',
-      vi.fn(async () => {
+      vi.fn(() => {
         throw new Error('boom');
       }),
     );
-    const result = await fetchCatalog()(vi.fn(), () => ({}), undefined);
+    const result = await fetchCatalog()(vi.fn(), () => ({}), null);
     expect(result.type).toBe('catalog/fetch/rejected');
     vi.unstubAllGlobals();
   });

@@ -36,7 +36,7 @@ describe('CatalogPage', () => {
 
   it('shows loading when catalog is empty', () => {
     renderPage();
-    expect(screen.getByText(/Загрузка/i)).toBeInTheDocument();
+    expect(screen.getByText(/Загрузка/iu)).toBeInTheDocument();
   });
 
   it('renders products and categories', () => {
@@ -75,7 +75,9 @@ describe('CatalogPage', () => {
     expect(screen.queryByText('Alpha')).not.toBeInTheDocument();
     expect(screen.getByText('Beta')).toBeInTheDocument();
   });
+});
 
+describe('CatalogPage', () => {
   it('adds product to cart', () => {
     const store = makeTestStore({
       catalog: { items: new Map([[1, p1]]), status: 'succeeded', error: null },

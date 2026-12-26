@@ -53,7 +53,7 @@ describe('CartPage', () => {
 
   it('shows empty state when cart is empty', () => {
     renderPage(storeWith([]));
-    expect(screen.getByText(/Корзина пуста/i)).toBeInTheDocument();
+    expect(screen.getByText(/Корзина пуста/iu)).toBeInTheDocument();
   });
 
   it('renders items and total', () => {
@@ -65,7 +65,7 @@ describe('CartPage', () => {
     );
     expect(screen.getByText('Alpha')).toBeInTheDocument();
     expect(screen.getByText('Beta')).toBeInTheDocument();
-    expect(screen.getByText(/\$40\.00/)).toBeInTheDocument(); // 10*2 + 20*1
+    expect(screen.getByText(/\$40\.00/u)).toBeInTheDocument();
   });
 
   it('increments quantity', () => {
@@ -82,6 +82,16 @@ describe('CartPage', () => {
     expect(store.getState().cart.items.has(1)).toBe(false);
   });
 
+  it('removes item via delete button', () => {
+    const store = storeWith([[1, 1]]);
+    renderPage(store);
+    fireEvent.click(screen.getByText('Удалить'));
+    expect(store.getState().cart.items.size).toBe(0);
+  });
+});
+
+describe('CartPage', () => {
+  beforeEach(() => localStorage.clear());
   it('removes item via delete button', () => {
     const store = storeWith([[1, 1]]);
     renderPage(store);

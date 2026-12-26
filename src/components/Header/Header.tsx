@@ -6,6 +6,7 @@ import {
   Badge,
   HeaderEl,
   IconLink,
+  Inner,
   LogoImg,
   LogoLink,
   Nav,
@@ -87,32 +88,34 @@ export const Header = () => {
 
   return (
     <HeaderEl>
-      <LogoLink to="/" aria-label="На главную">
-        <LogoImg src={logo} alt="Логотип магазина" />
-      </LogoLink>
+      <Inner>
+        <LogoLink to="/" aria-label="На главную">
+          <LogoImg src={logo} alt="Логотип магазина" />
+        </LogoLink>
 
-      <Nav>
-        <NavItem to="/" end>
-          О магазине
-        </NavItem>
-        <NavItem to="/catalog">Каталог</NavItem>
-      </Nav>
+        <Nav>
+          <NavItem to="/" end>
+            О магазине
+          </NavItem>
+          <NavItem to="/catalog">Каталог</NavItem>
+        </Nav>
 
-      <Actions>
-        <IconLink to="/favorites" aria-label="Избранное">
-          <HeartIcon filled={favoritesCount > 0} />
-          {favoritesCount > 0 && <Badge>{favoritesCount}</Badge>}
-        </IconLink>
+        <Actions>
+          <IconLink to="/favorites" aria-label="Избранное">
+            <HeartIcon filled={favoritesCount > 0} />
+            {favoritesCount > 0 && <Badge>{favoritesCount}</Badge>}
+          </IconLink>
 
-        <IconLink to="/cart" aria-label="Корзина">
-          <CartIcon />
-          {cartCount > 0 && <Badge>{cartCount}</Badge>}
-        </IconLink>
+          <IconLink to="/cart" aria-label="Корзина">
+            <CartIcon />
+            {cartCount > 0 && <Badge>{cartCount}</Badge>}
+          </IconLink>
 
-        <ThemeButton onClick={toggleTheme} aria-label="Переключить тему">
-          {mode === 'light' ? <MoonIcon /> : <SunIcon />}
-        </ThemeButton>
-      </Actions>
+          <ThemeButton onClick={toggleTheme} aria-label="Переключить тему">
+            {mode === 'light' ? <MoonIcon /> : <SunIcon />}
+          </ThemeButton>
+        </Actions>
+      </Inner>
     </HeaderEl>
   );
 };

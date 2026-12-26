@@ -2,7 +2,6 @@ import styled from 'styled-components';
 
 export const FooterEl = styled.footer`
   margin-top: 48px;
-  padding: 20px 24px;
   border-top: 1px solid ${({ theme }) => theme.colors.border};
   background: ${({ theme }) => theme.colors.surface};
   color: ${({ theme }) => theme.colors.muted};
@@ -12,6 +11,7 @@ export const FooterEl = styled.footer`
 export const Inner = styled.div`
   max-width: 1200px;
   margin: 0 auto;
+  padding: 20px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;

@@ -55,3 +55,11 @@
 - **Decision & justification:** Implemented favourites toggle action per DP2 plan with persistence inside reducers (matching cart approach); connected Provider in App.tsx to wrap the whole router; added typed hooks for type-safe dispatch/selector usage.
 - **Concepts explained:** Redux Provider pattern makes store available to all components via Context; typed hooks prevent repetition of `RootState`/`AppDispatch` generics; `serializableCheck` ignored paths allow Map/Set state without Redux warnings.
 - **TODO:** Implement ThemeContext (light/dark) per DP3; write E2E tests (catalog, cart, theme spec files) per DP4; connect store to CatalogPage/CartPage with useSelector/useDispatch.
+
+## 2026-12-26 — ThemeContext (light/dark) implemented
+
+- **Did:** Created `src/context/ThemeContext.tsx` with `ThemeContextProvider` and `useTheme` hook managing `ThemeMode` ('light' | 'dark') state persisted to localStorage and applied to `<html>` `colorScheme`; created `src/styles/theme.ts` with `lightTheme`/`darkTheme` color palettes; created `src/styles/global.ts` with `createGlobalStyle` using `DefaultTheme` from styled-components; created `src/styled.d.ts` extending `DefaultTheme`; connected `<Provider store={store}>` → `<ThemeContextProvider>` → `<ThemeProvider theme={themes[mode]}>` in `App.tsx` with `fetchCatalog()` dispatched on mount; added theme toggle button in `Header` showing moon/sun icons.
+- **Options considered:** Theme in Redux store vs React Context; styled-components ThemeProvider vs manual class switching. Criteria: DP3 decision (Context over store for UI theme), theming mechanism, persistence across reloads.
+- **Decision & justification:** ThemeContext via React Context per DP3 decision; styled-components ThemeProvider ties theme values to components while Context provides the mode toggle; localStorage + `colorScheme` persistence restores user preference.
+- **Concepts explained:** React Context provider/consumer for theme mode; styled-components `createGlobalStyle` with theme interpolation; `DefaultTheme` module augmentation via `styled.d.ts`.
+- **TODO:** Connect store to CatalogPage/CartPage with useSelector/useDispatch; write E2E tests (catalog, cart, theme spec files) per DP4.

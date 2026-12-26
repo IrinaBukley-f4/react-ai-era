@@ -1,7 +1,20 @@
+import { useTheme } from '../../context/ThemeContext';
+import { NavLink } from 'react-router-dom';
+
 export const Header = () => {
-  // const product =  {  title :  'Новый продукт' ,  price :  29.99  } ;
-  fetch('https://fakestoreapi.com/products')
-    .then((response) => response.json())
-    .then((data) => console.log(data));
-  return <h1>Header</h1>;
+  const { mode, toggleTheme } = useTheme();
+  return (
+    <header>
+      <nav>
+        <NavLink to="/" end>
+          О магазине
+        </NavLink>
+        <NavLink to="/catalog">Каталог</NavLink>
+        <NavLink to="/cart">Корзина</NavLink>
+      </nav>
+      <button onClick={toggleTheme} aria-label="Переключить тему">
+        {mode === 'light' ? '🌙' : '☀️'}
+      </button>
+    </header>
+  );
 };

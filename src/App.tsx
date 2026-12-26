@@ -7,13 +7,21 @@
  * record each decision in CHANGELOG.md.
  */
 
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { Layout } from './pages/Layout/Layout';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
 import { CartPage } from './pages/CartPage/CartPage';
 import { CatalogPage } from './pages/CatalogPage/CatalogPage';
 import { Provider } from 'react-redux';
 import { store } from './store';
+import { ThemeProvider } from 'styled-components';
+import { useEffect } from 'react';
+import { ThemeContextProvider, useTheme } from './context/ThemeContext';
+import { useAppDispatch } from './store/hooks';
+import { fetchCatalog } from './store/slices/catalogSlice';
+import { themes } from './styles/theme';
+import { GlobalStyle } from './styles/global';
+import { AboutPage } from './pages/AboutPage/AboutPage';
 
 const router = createBrowserRouter([
   {
@@ -21,27 +29,36 @@ const router = createBrowserRouter([
     element: <Layout />,
     errorElement: <NotFoundPage />,
     children: [
-      { index: true, element: <Navigate to="/catalog" replace /> },
-      {
-        path: 'catalog',
-        element: <CatalogPage />,
-      },
-      {
-        path: 'cart',
-        element: <CartPage />,
-      },
-      {
-        path: '*',
-        element: <NotFoundPage />,
-      },
+      { index: true, element: <AboutPage /> },
+      { path: 'catalog', element: <CatalogPage /> },
+      { path: 'cart', element: <CartPage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ]);
 
+function ThemedApp() {
+  const { mode } = useTheme();
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(fetchCatalog());
+  }, [dispatch]);
+
+  return (
+    <ThemeProvider theme={themes[mode]}>
+      <GlobalStyle />
+      <RouterProvider router={router} />
+    </ThemeProvider>
+  );
+}
+
 export function App() {
   return (
     <Provider store={store}>
-      <RouterProvider router={router} />;
+      <ThemeContextProvider>
+        <ThemedApp />
+      </ThemeContextProvider>
     </Provider>
   );
 }

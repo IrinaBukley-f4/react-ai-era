@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import catalogReducer, { fetchCatalog } from './catalogSlice';
 import type { Product } from '../types';
+import { configureStore } from '@reduxjs/toolkit';
 
 const product: Product = {
   id: 1,
@@ -42,36 +43,48 @@ describe('catalogSlice thunk', () => {
   it('fulfills with products', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => ({
-        ok: true,
-        json: () => [product],
-      })),
+      vi.fn(() =>
+        Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve([product]),
+        }),
+      ),
     );
-    const result = await fetchCatalog()(vi.fn(), () => ({}), null);
-    expect(result.type).toBe('catalog/fetch/fulfilled');
-    expect(result.payload).toEqual([product]);
+
+    const store = configureStore({ reducer: { catalog: catalogReducer } });
+    await store.dispatch(fetchCatalog());
+
+    expect(store.getState().catalog.status).toBe('succeeded');
+    expect(store.getState().catalog.items.get(1)).toEqual(product);
+
     vi.unstubAllGlobals();
   });
 
   it('rejects when response is not ok', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => ({ ok: false })),
+      vi.fn(() => Promise.resolve({ ok: false })),
     );
-    const result = await fetchCatalog()(vi.fn(), () => ({}), null);
-    expect(result.type).toBe('catalog/fetch/rejected');
+
+    const store = configureStore({ reducer: { catalog: catalogReducer } });
+    await store.dispatch(fetchCatalog());
+
+    expect(store.getState().catalog.status).toBe('failed');
+
     vi.unstubAllGlobals();
   });
 
   it('rejects on network error', async () => {
-    await vi.stubGlobal(
+    vi.stubGlobal(
       'fetch',
-      vi.fn(() => {
-        throw new Error('boom');
-      }),
+      vi.fn(() => Promise.reject(new Error('boom'))),
     );
-    const result = await fetchCatalog()(vi.fn(), () => ({}), null);
-    expect(result.type).toBe('catalog/fetch/rejected');
+
+    const store = configureStore({ reducer: { catalog: catalogReducer } });
+    await store.dispatch(fetchCatalog());
+
+    expect(store.getState().catalog.status).toBe('failed');
+
     vi.unstubAllGlobals();
   });
 });

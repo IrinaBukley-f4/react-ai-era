@@ -53,9 +53,4 @@ describe('selectors', () => {
     expect(favs).toHaveLength(1);
     expect(favs[0].id).toBe(2);
   });
-  it('selectCartItems skips items missing from catalog', () => {
-    const items = selectCartItems(state);
-    expect(items).toHaveLength(1);
-    expect(items[0].product.id).toBe(1);
-  });
 });

@@ -15,6 +15,7 @@ export const lightTheme = {
     md: '10px',
     lg: '16px',
   },
+  logoBg: 'transparent',
 };
 
 export const darkTheme = {
@@ -32,6 +33,7 @@ export const darkTheme = {
     md: '10px',
     lg: '16px',
   },
+  logoBg: 'rgba(245, 241, 234, 0.92)',
 };
 
 export type Theme = typeof lightTheme;

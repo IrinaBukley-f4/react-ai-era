@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
+    "immer": "^11.2.26",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-redux": "^9.3.2",

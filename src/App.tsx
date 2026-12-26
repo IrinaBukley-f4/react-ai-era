@@ -22,6 +22,7 @@ import { fetchCatalog } from './store/slices/catalogSlice';
 import { themes } from './styles/theme';
 import { GlobalStyle } from './styles/global';
 import { AboutPage } from './pages/AboutPage/AboutPage';
+import { FavoritesPage } from './pages/FavoritesPage/FavoritesPage';
 
 const router = createBrowserRouter([
   {
@@ -32,6 +33,7 @@ const router = createBrowserRouter([
       { index: true, element: <AboutPage /> },
       { path: 'catalog', element: <CatalogPage /> },
       { path: 'cart', element: <CartPage /> },
+      { path: 'favorites', element: <FavoritesPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

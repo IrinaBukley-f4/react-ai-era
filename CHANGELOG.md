@@ -79,3 +79,11 @@
 - **Decision & justification:** CartPage/FavoritesPage connected to store via typed hooks and selectors; Header shows cart/favorites counts as badges with theme toggle; Layout wraps Header/Outlet/Footer; immer Map/Set enabled in main.tsx.
 - **Concepts explained:** enableMapSet() required for Immer to handle Map/Set; memoized selectors (createSelector) recompute only when inputs change; badge counts derived from slice state.
 - **TODO:** Fix `.nvmrc` (contains `shamelessly-hoist=true` — pnpm flag misplaced in nvm file; restore Node 24 or move flag to `.npmrc`); write E2E tests (catalog, cart, favorites, theme spec files) per DP4.
+
+## 2026-12-26 — Theme vs. store state boundary
+
+- **Did:** Documented the state boundary between Redux Toolkit store and React Context theme.
+- **Options considered:** Theme in Redux store vs ThemeContext (already decided in DP3: Context for UI theme). Criteria: domain state vs presentation state, business rules vs pure UI state, shared consumers vs single consumer.
+- **Decision & justification:** Cart, catalog, and favorites are domain state — they carry business rules (quantity, totals, favorites), selectors, and persistence, and are used across Catalog/Cart/Favorites/Header, so they belong in Redux Toolkit. Theme (light/dark) is pure UI state: no business logic and no derived selectors, used only in ThemeProvider and the Header toggle, so it lives in ThemeContext. This keeps the store clean of presentation concerns and simplifies changing the theme without touching Redux.
+- **Concepts explained:** Domain state (business rules, selectors, persistence) belongs in the store; pure UI state (no derived selectors, single consumer) belongs in Context; separation keeps the store focused on data and UI state focused on presentation.
+- **TODO:** Write E2E tests (catalog, cart, favorites, theme spec files) per DP4.

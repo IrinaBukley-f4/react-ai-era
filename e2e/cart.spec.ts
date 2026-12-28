@@ -1,9 +1,14 @@
 import { test, expect } from '@playwright/test';
-
+const mockProducts = [
+  { id: 1, title: 'Alpha', price: 10, description: 'd', category: "men's clothing", image: '' },
+  { id: 2, title: 'Beta', price: 20, description: 'd', category: "women's clothing", image: '' },
+  { id: 3, title: 'Gamma', price: 30, description: 'd', category: "men's clothing", image: '' },
+];
 test.describe('Cart', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('');
     await page.evaluate(() => localStorage.clear());
+    await page.route('**/products', (route) => route.fulfill({ json: mockProducts }));
   });
 
   test('J9: shows empty state', async ({ page }) => {
@@ -43,6 +48,11 @@ test.describe('Cart', () => {
 });
 
 test.describe('Cart', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('');
+    await page.evaluate(() => localStorage.clear());
+    await page.route('**/products', (route) => route.fulfill({ json: mockProducts }));
+  });
   test('J12: total equals sum of price * qty', async ({ page }) => {
     await page.goto('catalog');
     await page.getByRole('button', { name: 'В корзину' }).first().click();
@@ -56,8 +66,12 @@ test.describe('Cart', () => {
   test('J13: cart persists across reload', async ({ page }) => {
     await page.goto('catalog');
     await page.getByRole('button', { name: 'В корзину' }).first().click();
+    await page.getByRole('link', { name: 'Корзина' }).click();
+    await expect(page).toHaveURL(/\/cart/u);
+    await expect(page.locator('li')).toHaveCount(1);
+
     await page.reload();
-    await page.getByLabel('Корзина').click();
+    await expect(page.getByRole('heading', { name: /Корзина/iu })).toBeVisible();
     await expect(page.locator('li')).toHaveCount(1);
   });
 

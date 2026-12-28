@@ -35,7 +35,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm e2e
+
+      - run: pnpm build
+      - run: pnpm preview --port 4173 --host 127.0.0.1 &
+      - run: sleep 3 && pnpm e2e
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

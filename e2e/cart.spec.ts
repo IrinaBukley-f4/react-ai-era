@@ -2,18 +2,18 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Cart', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('');
     await page.evaluate(() => localStorage.clear());
   });
 
   test('J9: shows empty state', async ({ page }) => {
-    await page.goto('/cart');
+    await page.goto('cart');
     await expect(page.getByText(/Корзина пуста/iu)).toBeVisible();
     await expect(page.getByRole('link', { name: /Перейти в каталог/iu })).toBeVisible();
   });
 
   test('J10: increments and decrements quantity, removes at 1', async ({ page }) => {
-    await page.goto('/catalog');
+    await page.goto('catalog');
     await page.getByRole('button', { name: 'В корзину' }).first().click();
     await page.getByLabel('Корзина').click();
     await expect(page).toHaveURL(/\/cart/u);
@@ -28,7 +28,7 @@ test.describe('Cart', () => {
   });
 
   test('J11: removes item and clears cart', async ({ page }) => {
-    await page.goto('/catalog');
+    await page.goto('catalog');
     await page.getByRole('button', { name: 'В корзину' }).nth(0).click();
     await page.getByRole('button', { name: 'В корзину' }).nth(1).click();
     await page.getByLabel('Корзина').click();
@@ -44,7 +44,7 @@ test.describe('Cart', () => {
 
 test.describe('Cart', () => {
   test('J12: total equals sum of price * qty', async ({ page }) => {
-    await page.goto('/catalog');
+    await page.goto('catalog');
     await page.getByRole('button', { name: 'В корзину' }).first().click();
     await page.getByLabel('Корзина').click();
 
@@ -54,7 +54,7 @@ test.describe('Cart', () => {
   });
 
   test('J13: cart persists across reload', async ({ page }) => {
-    await page.goto('/catalog');
+    await page.goto('catalog');
     await page.getByRole('button', { name: 'В корзину' }).first().click();
     await page.reload();
     await page.getByLabel('Корзина').click();
@@ -66,7 +66,7 @@ test.describe('Cart', () => {
       expect(dialog.message()).toMatch(/заказ/iu);
       await dialog.dismiss();
     });
-    await page.goto('/catalog');
+    await page.goto('catalog');
     await page.getByRole('button', { name: 'В корзину' }).first().click();
     await page.getByLabel('Корзина').click();
     await page.getByText('Оформить заказ').click();

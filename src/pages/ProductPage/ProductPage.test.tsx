@@ -67,6 +67,6 @@ describe('ProductPage', () => {
 
   it('shows not found for missing id', () => {
     renderAt('999');
-    expect(screen.getByText(/не найден/i)).toBeInTheDocument();
+    expect(screen.getByText(/не найден/iu)).toBeInTheDocument();
   });
 });

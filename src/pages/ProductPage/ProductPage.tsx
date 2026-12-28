@@ -21,11 +21,84 @@ import {
   Title,
   Wrapper,
 } from './ProductPage.styles';
+import type { Product } from '../../store/types';
+
+const ProductNotFound = ({ loading }: { loading: boolean }) => (
+  <Wrapper>
+    <Link to="/catalog">
+      <BackLink>← Назад в каталог</BackLink>
+    </Link>
+    <NotFound>{loading ? 'Загрузка товара…' : 'Товар не найден.'}</NotFound>
+  </Wrapper>
+);
+
+interface ProductActionsProps {
+  productId: number;
+  qty?: number;
+  isFav: boolean;
+}
+
+const ProductActions = ({ productId, qty, isFav }: ProductActionsProps) => {
+  const dispatch = useAppDispatch();
+  const inCart = Boolean(qty);
+
+  return (
+    <Actions>
+      {inCart ? (
+        <QtyControl>
+          <QtyButton
+            onClick={() => dispatch(decrementQty(productId))}
+            aria-label="Уменьшить количество"
+          >
+            −
+          </QtyButton>
+          <QtyValue>{qty}</QtyValue>
+          <QtyButton
+            onClick={() => dispatch(incrementQty(productId))}
+            aria-label="Увеличить количество"
+          >
+            +
+          </QtyButton>
+        </QtyControl>
+      ) : (
+        <Button onClick={() => dispatch(addToCart(productId))}>В корзину</Button>
+      )}
+
+      <FavButton
+        $active={isFav}
+        onClick={() => dispatch(toggleFavorite(productId))}
+        aria-label={isFav ? 'Убрать из избранного' : 'В избранное'}
+      >
+        {isFav ? '★' : '☆'}
+      </FavButton>
+    </Actions>
+  );
+};
+
+interface ProductDetailsProps {
+  product: Product;
+  qty?: number;
+  isFav: boolean;
+}
+
+const ProductDetails = ({ product, qty, isFav }: ProductDetailsProps) => (
+  <Info>
+    <Category>{product.category}</Category>
+    <Title>{product.title}</Title>
+    {product.rating && (
+      <Rating>
+        ★ {product.rating.rate} ({product.rating.count} отзывов)
+      </Rating>
+    )}
+    <Price>${product.price.toFixed(2)}</Price>
+    <Description>{product.description}</Description>
+    <ProductActions productId={product.id} qty={qty} isFav={isFav} />
+  </Info>
+);
 
 export const ProductPage = () => {
   const { id } = useParams();
   const productId = Number(id);
-  const dispatch = useAppDispatch();
 
   const product = useAppSelector((s) => s.catalog.items.get(productId));
   const catalogStatus = useAppSelector((s) => s.catalog.status);
@@ -33,68 +106,17 @@ export const ProductPage = () => {
   const isFav = useAppSelector((s) => s.favorites.ids.has(productId));
 
   if (!product) {
-    return (
-      <Wrapper>
-        <Link to="/catalog">
-          <BackLink>← Назад в каталог</BackLink>
-        </Link>
-        <NotFound>{catalogStatus === 'loading' ? 'Загрузка товара…' : 'Товар не найден.'}</NotFound>
-      </Wrapper>
-    );
+    return <ProductNotFound loading={catalogStatus === 'loading'} />;
   }
-
-  const inCart = Boolean(cartItem);
 
   return (
     <Wrapper>
       <Link to="/catalog">
         <BackLink>← Назад в каталог</BackLink>
       </Link>
-
       <Layout>
         <Image src={product.image} alt={product.title} />
-
-        <Info>
-          <Category>{product.category}</Category>
-          <Title>{product.title}</Title>
-          {product.rating && (
-            <Rating>
-              ★ {product.rating.rate} ({product.rating.count} отзывов)
-            </Rating>
-          )}
-          <Price>${product.price.toFixed(2)}</Price>
-          <Description>{product.description}</Description>
-
-          <Actions>
-            {inCart ? (
-              <QtyControl>
-                <QtyButton
-                  onClick={() => dispatch(decrementQty(product.id))}
-                  aria-label="Уменьшить количество"
-                >
-                  −
-                </QtyButton>
-                <QtyValue>{cartItem!.qty}</QtyValue>
-                <QtyButton
-                  onClick={() => dispatch(incrementQty(product.id))}
-                  aria-label="Увеличить количество"
-                >
-                  +
-                </QtyButton>
-              </QtyControl>
-            ) : (
-              <Button onClick={() => dispatch(addToCart(product.id))}>В корзину</Button>
-            )}
-
-            <FavButton
-              $active={isFav}
-              onClick={() => dispatch(toggleFavorite(product.id))}
-              aria-label={isFav ? 'Убрать из избранного' : 'В избранное'}
-            >
-              {isFav ? '★' : '☆'}
-            </FavButton>
-          </Actions>
-        </Info>
+        <ProductDetails product={product} qty={cartItem?.qty} isFav={isFav} />
       </Layout>
     </Wrapper>
   );

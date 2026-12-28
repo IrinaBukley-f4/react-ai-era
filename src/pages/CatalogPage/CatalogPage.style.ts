@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
 export const Grid = styled.ul`
@@ -38,6 +39,16 @@ export const Title = styled.h3`
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+`;
+
+export const CardLink = styled(Link)`
+  display: block;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover ${Title} {
+    color: ${({ theme }) => theme.colors.accent};
+  }
 `;
 
 export const Price = styled.p`

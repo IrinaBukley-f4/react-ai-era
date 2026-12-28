@@ -28,7 +28,6 @@ test.describe('Cart', () => {
   });
 
   test('J11: removes item and clears cart', async ({ page }) => {
-    // добавим два товара
     await page.goto('/catalog');
     await page.getByRole('button', { name: 'В корзину' }).nth(0).click();
     await page.getByRole('button', { name: 'В корзину' }).nth(1).click();

@@ -11,6 +11,7 @@ import {
   Actions,
   Button,
   FavButton,
+  CardLink,
 } from './CatalogPage.style';
 import { selectCatalog, selectCart, selectFavorites } from '../../store/selectors';
 
@@ -63,8 +64,10 @@ export const CatalogPage = () => {
 
           return (
             <Card key={product.id}>
-              <ProductImage src={product.image} alt={product.title} />
-              <Title title={product.title}>{product.title}</Title>
+              <CardLink to={`/catalog/${product.id}`}>
+                <ProductImage src={product.image} alt={product.title} />
+                <Title title={product.title}>{product.title}</Title>
+              </CardLink>
               <Price>${product.price.toFixed(2)}</Price>
 
               <Actions>

@@ -23,21 +23,26 @@ import { themes } from './styles/theme';
 import { GlobalStyle } from './styles/global';
 import { AboutPage } from './pages/AboutPage/AboutPage';
 import { FavoritesPage } from './pages/FavoritesPage/FavoritesPage';
+import { ProductPage } from './pages/ProductPage/ProductPage';
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <Layout />,
-    errorElement: <NotFoundPage />,
-    children: [
-      { index: true, element: <AboutPage /> },
-      { path: 'catalog', element: <CatalogPage /> },
-      { path: 'cart', element: <CartPage /> },
-      { path: 'favorites', element: <FavoritesPage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
-  },
-]);
+const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <Layout />,
+      errorElement: <NotFoundPage />,
+      children: [
+        { index: true, element: <AboutPage /> },
+        { path: 'catalog', element: <CatalogPage /> },
+        { path: 'catalog/:id', element: <ProductPage /> },
+        { path: 'cart', element: <CartPage /> },
+        { path: 'favorites', element: <FavoritesPage /> },
+        { path: '*', element: <NotFoundPage /> },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+);
 
 function ThemedApp() {
   const { mode } = useTheme();

@@ -15,14 +15,25 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { copyFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'spa-fallback',
+      closeBundle() {
+        copyFileSync(resolve('dist/index.html'), resolve('dist/404.html'));
+      },
+    },
+  ],
+  base: '/react-ai-era/',
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: './vitest.setup.ts',
+    setupFiles: ['./src/test/setup.ts'],
     css: true,
     // Vitest owns unit/component tests under src/; Playwright owns e2e/ (keep the globs separate).
     include: ['src/**/*.{test,spec}.{ts,tsx}'],

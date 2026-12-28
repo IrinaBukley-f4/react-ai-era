@@ -21,7 +21,8 @@ disable-model-invocation: true
 2. Report findings as a list, most severe first. For each: **location** (`file:line`), **severity**
    (bug / guardrail / suggestion), **what is wrong and why**, and **what to read** in `docs/`.
 3. Check the guardrails: TypeScript only, no `any` / `ts-ignore`, no component libraries, no direct DOM
-   access except the theme attribute in a `useEffect`, no direct store mutation, function components only, tests (unit and E2E) assert user-visible behavior.
+   manipulation, function components only (unless `docs/TASK.md` requires otherwise), plus any task-specific
+   rules in `docs/TASK.md`; tests assert user-visible behavior.
 4. Ask the student which finding they'll tackle first and how.
 
 ## Don't
